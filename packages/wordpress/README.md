@@ -52,15 +52,33 @@ then open **GGDS > Switch to GGDS**.
 The banner says the website is official only when it is served from the official address you set. On any other
 address, such as a test server, it says "This copy is not the official … website".
 
+6. **Appearance > Customise > GGDS: official social media**: your Facebook, X, LinkedIn, TikTok, YouTube, Instagram
+   and WhatsApp channel addresses. They show in the footer under "Follow us", by name. Only link accounts your
+   institution has verified and recorded in its Digital Platform & Social Media Register (Volume III, D1.4). Leave
+   the others empty. Addresses must start with `https://`.
+
 ## Writing content
 
 - Pages show breadcrumbs, the title, the page's excerpt as an introduction, the content, then cards for the pages
   under it.
+- Every page and post ends with "Page last reviewed: 3 March 2026", the day it was last saved, and has the same
+  date in its head as `<meta name="dcterms.modified">` (Volume III, B3.5 and B3.8). Saving a page after checking it
+  is how you mark it reviewed.
 - Posts are news and notices: their first category shows as a tag, with the date.
 - Use headings in order (Heading 2, then Heading 3), and link text that makes sense on its own. See
   [Get started as a content designer](https://ghana-gds.github.io/ggds/get-started/content.html).
+- Search can be narrowed to pages, news, or any other public type of content a plugin adds, with checkboxes under
+  the search box (Volume III, B2.5). They work without JavaScript.
 - Colours, font sizes and gradients are switched off in the editor: GGDS sets them, so every page keeps its
   contrast.
+
+## Implementation Standards (Volume III)
+
+The Office of the President's *Volume III: Implementation Standards & Operational Manual* (2026) applies to every
+government website. The theme does what a theme can: the last-reviewed date on every page, search filters, and
+official social media accounts by name in the footer. For the rest of a WordPress website's security (two-step
+verification, administrators, updates, unused plugins, XML-RPC, the file editor and a record of its software), use
+**GGDS > Security** in [GGDS Switch](ggds-switch/README.md#security). It works on any WordPress website.
 
 ## Content Security Policy
 
@@ -82,7 +100,8 @@ its `assets/` folder and sets its version. `pnpm run release` makes the zip.
 
 `pnpm run test:wordpress` starts WordPress in Docker, creates an example website, and tests every template: axe at
 desktop and phone widths, no inline scripts or styles under a strict policy, no sideways scrolling, and the same
-header, banner, footer and tab bar markup as the documentation. Add `--keep`
+header, banner, footer and tab bar markup as the documentation. It then tests GGDS Switch, Tidy up content, and
+GGDS > Security with the theme's Volume III features (`tests/wordpress/security.spec.ts` and `standards.spec.ts`). Add `--keep`
 (`node scripts/test-wordpress.mjs --keep`) to look at the site afterwards at http://localhost:8089.
 
 ## Licence

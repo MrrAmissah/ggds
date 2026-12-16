@@ -28,13 +28,14 @@ test('GGDS has its own menu, the Plugins list links to it, and the old Tools add
   await open(page);
   const menu = page.locator('#adminmenu li.toplevel_page_ggds-switch');
   await expect(menu.locator('.wp-menu-name')).toHaveText('GGDS');
-  await expect(menu.locator('.wp-submenu a')).toHaveText(['Switch to GGDS', 'Tidy up content']);
+  await expect(menu.locator('.wp-submenu a')).toHaveText(['Switch to GGDS', 'Tidy up content', 'Security']);
   await page.goto('/wp-admin/tools.php?page=ggds-tidy');
   await expect(page).toHaveURL(/admin\.php\?page=ggds-tidy$/);
   await page.goto('/wp-admin/plugins.php');
   const links = page.locator('tr[data-slug="ggds-switch"] .row-actions');
   await expect(links.getByRole('link', { name: 'Switch to GGDS' })).toBeVisible();
   await expect(links.getByRole('link', { name: 'Tidy up content' })).toBeVisible();
+  await expect(links.getByRole('link', { name: 'Security' })).toBeVisible();
 });
 
 test('the Switch screen fills in the institution from the website builder\'s ggds-site.json @look', async ({ page }) => {
