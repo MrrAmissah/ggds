@@ -29,7 +29,7 @@ everyone, including disabled people.
 Use it with plain HTML or any framework. Give it your institution's colour. Spend your time on your service, not
 on rebuilding a header for the hundredth time.
 
-<p align="center"><img src=".github/assets/stats.svg" alt="44 components, 12 patterns, 143 icons, 12 institution themes, WCAG 2.2 AA on every change, 10.1 KB of CSS and 6.0 KB of optional JavaScript, gzipped" width="100%"></p>
+<p align="center"><img src=".github/assets/stats.svg" alt="45 components, 13 patterns, 143 icons, 12 institution themes, WCAG 2.2 AA on every change, 11.3 KB of CSS and 6.5 KB of optional JavaScript, gzipped" width="100%"></p>
 
 ## See what you can build
 
@@ -56,12 +56,16 @@ Every example lists the GGDS parts it is built from and what your team still has
 **[Make your website](https://ghana-gds.github.io/ggds/builder.html)**: give your institution's name, address,
 contact details and colour, choose what it needs, and download a complete government website. It has a homepage,
 services, an application from start to confirmation, a complaint form, news, publications, jobs, about, contact,
-search, and the accessibility, privacy and disclaimer pages. It takes about five minutes, in the browser, and
-nothing you type leaves it.
+search with filters, the accessibility, privacy and disclaimer pages, and everything Volume I of the
+[Government Digital Presence Governance Framework](https://ghana-gds.github.io/ggds/framework.html) asks a government
+website for: leadership and structure, a Client Service Charter, Right to Information with its disclosure log,
+procurement, laws and regulations, an archive, and "Page last reviewed" on every page. It takes about five minutes, in
+the browser, and nothing you type leaves it.
 
 Every website comes with what it takes to go live: the server settings for security and speed (Apache and cPanel,
-nginx, Netlify, Cloudflare Pages), the DNS records for your email domain, and a guide to hosting it. It passes
-[`@ggds/check`](packages/check) as it is. Its `ggds-site.json` makes the same website again with a newer GGDS.
+nginx, Netlify, Cloudflare Pages), the DNS records for your email domain, a guide to hosting it, and `governance/`: the registers and forms Volume III
+asks your institution to keep, filled in as far as your settings allow. It passes [`@ggds/check`](packages/check) as
+it is. Its `ggds-site.json` makes the same website again with a newer GGDS.
 
 Plain HTML by default, or the same website as a **Next.js, Astro or Django** project, with GGDS's own components
 around every page. GGDS's tests check every page of each against the plain HTML.
@@ -177,7 +181,7 @@ Every claim here is checked automatically on every change:
 | [`@ggds/icons`](packages/icons) | 143 line icons for government services: SVG files, a sprite, JavaScript and JSON |
 | [`@ggds/react`](packages/react) | Page parts and form fields as React components, for React and Next.js |
 | [`@ggds/astro`](packages/astro) | The page parts as Astro components |
-| [`@ggds/check`](packages/check) | `npx @ggds/check <address or folder>`: what a government website still needs (page parts, accessibility, security headers, email domain, speed), each rule with its source |
+| [`@ggds/check`](packages/check) | `npx @ggds/check <address or folder>`: what a government website still needs (page parts, content, links, accessibility, security headers, email domain, speed), each rule with its source and its Volume III clause; `--evidence` writes the website review form |
 | [`@ggds/create`](packages/create) | `npm init @ggds`: makes a complete government website from your institution's details, as the [website builder](https://ghana-gds.github.io/ggds/builder.html) does |
 | [`ggds-django`](packages/django) | Template tags, a form renderer, a Django admin theme and the static files |
 | [GGDS Switch](packages/wordpress/ggds-switch) | A WordPress plugin that switches an existing website to GGDS and tidies up its sample content, with undo: `ggds-switch-<version>.zip` from the releases |
