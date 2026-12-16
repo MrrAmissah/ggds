@@ -254,13 +254,17 @@ export function frameworkTables(esc) {
  * The homepage's section on the framework: what GGDS gives for it, and what stays with the institution. icon: the
  * docs' icon helper. Uses the same layout as the homepage's other sections (docs-starter).
  */
-export function frameworkHome(icon) {
+export function frameworkHome(icon, today = new Date()) {
+  // Days left to the first return, as the page is built; assets/home.js keeps it right between builds.
+  const due = '2027-03-31';
+  const days = Math.ceil((Date.parse(`${due}T23:59:59Z`) - today.getTime()) / 86400000);
+  const countdown = days > 0 ? `\n<p class="docs-framework__due" data-days-until="${due}"><strong><span data-days>${days}</span> ${days === 1 ? 'day' : 'days'}</strong> until each institution’s first progress return is due, on 31 March 2027 (H2.2&nbsp;E).</p>` : '';
   return `
 <section class="docs-home-section docs-starter" aria-labelledby="framework-h">
 <div class="docs-starter__text">
 <p class="docs-starter__kicker">${icon('scale', 'ggds-icon ggds-icon--sm')} The Government Digital Presence Framework</p>
-<h2 id="framework-h">Ready for the framework’s first return</h2>
-<p class="ggds-measure">The Office of the President’s framework sets what every government website and official account must do. Institutions run a baseline from January 2027 and send their first return by 31 March 2027. GGDS gives you what it asks of a website and its tools.</p>
+<h2 id="framework-h">Ready for the framework’s first progress return</h2>
+<p class="ggds-measure">The Office of the President’s framework sets what every government website and official account must do. From January 2027 each institution assesses itself against it, and by 31 March 2027 sends its first progress return: where it stands, its gaps and what it is doing about them. GGDS gives you what the framework asks of a website and its tools.</p>${countdown}
 <ul class="ggds-measure">
 <li><strong>The pages it asks for.</strong> A website made with the <a href="builder.html">builder</a> has leadership and structure, a Client Service Charter, Right to Information with the disclosure log, procurement, laws and regulations, and an archive. Every page says when it was last reviewed.</li>
 <li><strong>Evidence for your return.</strong> The <a href="https://github.com/ghana-gds/ggds/tree/main/packages/check#readme">GGDS check</a>, run with <code>--evidence</code>, tests your website against the clauses a computer can test, and fills in the Website Review Form and Compliance Checklist.</li>

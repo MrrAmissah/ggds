@@ -1255,7 +1255,7 @@ ${pager(null, { label: 'Get started as a developer', href: 'get-started/develope
   const gzKb = (buf) => (gzipSync(buf).length / 1024).toFixed(1);
   const jsDist = join(root, 'packages', 'js', 'dist');
   const wovenCounts = {
-    components: components.length, patterns: patterns.length, icons: iconCount, clauses: FRAMEWORK.length,
+    components: components.length, patterns: patterns.length, icons: iconCount, clauses: FRAMEWORK.length, institutions: themes.length,
     cssKb: gzKb(readFileSync(join(root, 'packages', 'css', 'dist', 'ggds.min.css'))),
     jsKb: gzKb(Buffer.concat(readdirSync(jsDist).filter((f) => f.endsWith('.js')).map((f) => readFileSync(join(jsDist, f))))),
   };

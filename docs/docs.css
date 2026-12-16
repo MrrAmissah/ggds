@@ -1529,3 +1529,14 @@
   color: var(--ggds-color-text-muted);
   font-size: var(--ggds-font-size-sm);
 }
+
+/* The days left to the framework's first return (docs/framework.mjs): a woven edge, gold, red and green. */
+.docs-framework__due {
+  display: inline-block;
+  margin: 0 0 var(--ggds-space-4);
+  padding: var(--ggds-space-2) var(--ggds-space-4);
+  border-left: 6px solid;
+  border-image: linear-gradient(var(--ggds-color-flag-red) 0 33%, var(--ggds-color-flag-gold) 33% 66%, var(--ggds-color-flag-green) 66%) 1;
+  background: var(--ggds-color-surface);
+}
+.docs-framework__due strong { font-size: var(--ggds-font-size-xl); }

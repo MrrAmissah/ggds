@@ -272,7 +272,7 @@ ${fields(['Outgoing administrator', 'Incoming administrator', 'Technical verific
 `));
 
   g('implementation-status-report.md', form(`Implementation status report: ${site.name}`, 'H2.2 E, G4.5', `
-The first return is due to the Office of the President (RSIMD) by 31 March 2027.
+The first institutional implementation progress return is due by 31 March 2027, through the approved reporting arrangements (H2.2 E). From April 2027 the Office of the President, through RSIMD, reviews the returns (H2.3).
 
 ${fields(['Reporting period', 'Responsible coordinator'])}
 

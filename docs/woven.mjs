@@ -167,9 +167,8 @@ function cloth() {
   <path class="wv-stitch ${PART(4, 'draw')}" d="M210 30V310" pathLength="1"/>
   <path class="wv-stitch ${PART(4, 'draw')}" d="M270 30V310" pathLength="1"/>
   <rect class="wv-phone ${PART(5, 'draw')}" x="132" y="14" width="216" height="312" rx="30" pathLength="1"/>
+  <g class="${PART(5, 'fade')}"><rect class="wv-screen" x="146" y="52" width="188" height="236" rx="6"/><rect class="wv-fill-inst" x="146" y="52" width="188" height="10"/></g>
   <g class="${PART(6, 'fade')}">
-    <rect class="wv-screen" x="146" y="52" width="188" height="236" rx="6"/>
-    <rect class="wv-fill-inst" x="146" y="52" width="188" height="10"/>
     <text class="wv-screen-title" x="160" y="90">Pay the licence fee</text>
     <text class="wv-screen-amount" x="160" y="122">GH₵ 150.00</text>
     <circle class="wv-radio" cx="168" cy="148" r="7"/><text class="wv-small" x="182" y="153">MTN MoMo</text>
@@ -212,7 +211,7 @@ ${card('eye', 'Bigger words', 'Make the words as large as you need: nothing gets
 }
 
 // 6. The weaver's mark: the proof, counted as the page is made, in words anyone can follow.
-function mark({ components, patterns, icons, cssKb, jsKb, clauses }) {
+function mark({ components, patterns, icons, cssKb, jsKb, clauses, institutions }) {
   const ends = ['gold', 'red', 'green', 'inst'].map((c, i) => `<path class="wv-stroke-${c}" d="M300 ${20 + i * 8}C380 ${20 + i * 8} 420 ${-10 + i * 30} 600 ${-20 + i * 42}" pathLength="1"/><path class="wv-stroke-${c}" d="M300 ${20 + i * 8}C220 ${20 + i * 8} 180 ${-10 + i * 30} 0 ${-20 + i * 42}" pathLength="1"/>`).join('');
   const stat = (n, label, note) => `<div><dt>${label}</dt><dd>${n}${note ? `<span class="woven-label__note">${note}</span>` : ''}</dd></div>`;
   return `
@@ -222,8 +221,8 @@ function mark({ components, patterns, icons, cssKb, jsKb, clauses }) {
 <h2 id="woven-6">Proof, not promises</h2>
 <p class="ggds-measure">Every cloth carries its maker’s mark. Ours is proof: these checks run every time GGDS changes, and these numbers were counted when this page was made.</p>
 </div>
-<dl class="woven-label ggds-reveal ggds-reveal--scale">
-${stat(components, 'Ready-made parts')}${stat(patterns, 'Step-by-step guides')}${stat(icons, 'Icons')}${stat(`${cssKb} KB`, 'The look of every page', 'Smaller than one photo')}${stat(`${jsKb} KB`, 'Optional extras', 'Pages work without them')}${clauses ? stat(clauses, 'Framework clauses mapped', 'What GGDS gives for each') : ''}${stat('Every change', 'Checked for accessibility', 'Against the world standard, WCAG 2.2 AA')}
+<dl class="woven-label">
+${stat(components, 'Ready-made parts')}${stat(patterns, 'Step-by-step guides')}${stat(icons, 'Icons')}${stat(`${cssKb} KB`, 'The look of every page', 'Smaller than one photo')}${stat(`${jsKb} KB`, 'Optional extras', 'Pages work without them')}${clauses ? stat(clauses, 'Framework clauses mapped', 'What GGDS gives for each') : ''}${institutions ? stat(institutions, 'Institutions’ websites being built with it', 'MoCDTI and its agencies') : ''}${stat('Every change', 'Checked for accessibility', 'Against the world standard, WCAG 2.2 AA')}
 </dl>
 <svg class="woven-mark__threads ggds-draw" viewBox="0 0 600 120" preserveAspectRatio="none" aria-hidden="true" focusable="false">${ends}</svg>
 <h3 class="woven-mark__cta ggds-reveal">Weave with us</h3>
@@ -352,6 +351,16 @@ main { timeline-scope: --woven-loom; }
   }
 }
 @keyframes woven-flow { to { transform: translateY(336px); } }
+
+/* As the page opens, the hero's threads arrive from far away and come together, then the parallel warp runs down
+   to the loom. Revealed from the top, so each thread stays whole. It plays once, within about a second and a half,
+   and never with less motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .woven-hero-loom .woven-fan { animation: woven-thread-in 1000ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+  .woven-hero-loom .woven-warp { animation: woven-warp-in 600ms ease-out 900ms both; }
+}
+@keyframes woven-thread-in { from { clip-path: inset(0 0 100% 0); transform: scaleX(1.08); } }
+@keyframes woven-warp-in { from { clip-path: inset(0 0 100% 0); } }
 @keyframes woven-pass {
   0%, 25%, 50%, 75%, 100% { transform: translateX(0); }
   12.5%, 37.5%, 62.5%, 87.5% { transform: translateX(233%); }
@@ -388,6 +397,26 @@ main { timeline-scope: --woven-loom; }
 @media (min-width: 64rem) { .woven-stage { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; } }
 .woven-stage__text > :last-child { margin-bottom: 0; }
 .woven-art { display: block; width: 100%; height: auto; max-height: 56svh; overflow: visible; }
+/* While a scene is pinned on a wide screen, its words and drawing sit in the middle of the screen, the drawing as
+   large as fits, and the scene is held for a little less long: no half-empty screen while the story plays. */
+@media (prefers-reduced-motion: no-preference) and (min-width: 64rem) and (min-height: 36rem) {
+  @supports (animation-timeline: view()) {
+    .woven-scene.ggds-scene--pinned { min-height: 200svh; }
+    .woven-scene.ggds-scene--pinned .woven-stage { align-content: center; }
+    .woven-scene.ggds-scene--pinned .woven-art { max-height: 64svh; }
+  }
+}
+/* On a phone the words under the held drawing need only as much room as they take, plus a little for the story to
+   finish: no gap before the next scene. */
+@media (prefers-reduced-motion: no-preference) and (max-width: 63.99rem) and (min-height: 36rem) {
+  @supports (animation-timeline: view()) {
+    .woven-scene.ggds-scene--pinned .woven-stage__text { min-height: 36svh; }
+    /* The drawing's first layer is there as the scene arrives, and the rest builds a little sooner, so the drawing
+       is never an empty space at the top of the screen. */
+    .woven-scene.ggds-scene--pinned .ggds-scene__part:not(${[2, 3, 4, 5, 6].map((n) => `.ggds-scene__part--${n}`).join(', ')}) { animation: none; }
+${[2, 3, 4, 5, 6].map((n, i) => `    .woven-scene.ggds-scene--pinned .ggds-scene__part--${n} { animation-range: cover ${12 + i * 8}% cover ${28 + i * 8}%; }`).join('\n')}
+  }
+}
 /* A phone shows the drawing smaller, so its words are set larger to stay readable. */
 @media (max-width: 63.99rem) { .woven-art .wv-label-text { font-size: 16px; } .woven-art .wv-small { font-size: 15px; } .woven-art .wv-faint-text { font-size: 17px; } }
 
@@ -468,10 +497,18 @@ main { timeline-scope: --woven-loom; }
 
 /* The weaver's mark: a woven label with the proof, and the threads loosening into an invitation. */
 .woven-label { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(8rem, 100%), 1fr)); gap: var(--ggds-space-1); margin: var(--ggds-space-6) 0 0; padding: var(--ggds-space-2); border: 2px dashed var(--ggds-color-flag-gold); border-radius: var(--ggds-radius-md); background: var(--ggds-color-institution-deep); }
+@media (min-width: 64rem) { .woven-label { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .woven-label div { padding: var(--ggds-space-3); }
 .woven-label dt { color: var(--ggds-color-text-inverse); font-size: var(--ggds-font-size-sm); }
 .woven-label dd { margin: 0; color: var(--ggds-color-flag-gold); font-size: var(--ggds-font-size-2xl); font-weight: var(--ggds-font-weight-bold); line-height: var(--ggds-line-height-tight); }
 .woven-label__note { display: block; margin-top: var(--ggds-space-1); color: var(--ggds-color-text-inverse); font-size: var(--ggds-font-size-sm); font-weight: var(--ggds-font-weight-regular); }
+/* The label arrives without fading: its numbers are at full strength the moment they are on screen. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .woven-label { animation: woven-label-in linear both; animation-timeline: view(); animation-range: entry 0% entry 80%; }
+  }
+}
+@keyframes woven-label-in { from { transform: translateY(var(--ggds-space-8)) scale(0.97); } }
 .woven-mark__threads { display: block; width: 100%; height: var(--ggds-space-16); margin: var(--ggds-space-4) 0; }
 .woven-mark__threads path { fill: none; stroke-width: 4; }
 .woven-mark__cta { margin: 0 0 var(--ggds-space-3); font-size: var(--ggds-font-size-xl); }
