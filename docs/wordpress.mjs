@@ -195,7 +195,7 @@ export function wordpressHome({ version, repo, icon }) {
 <div class="docs-starter__text">
 <p class="docs-starter__kicker">${icon('refresh', 'ggds-icon ggds-icon--sm')} Already on WordPress?</p>
 <h2 id="wp-h">Switch your website to GGDS in an afternoon</h2>
-<p class="ggds-measure">GGDS Switch is a WordPress plugin. It turns the website you have into a GGDS government website: the official banner, a clear header and footer, and pages that are easy to read on any phone. Your pages, menus and logo come with you. Page-builder layouts become plain, accessible pages. Preview it first, and undo it any time.</p>
+<p class="ggds-measure">GGDS Switch is a WordPress plugin. It turns the website you have into a GGDS government website: the official banner, a clear header and footer, and pages that are easy to read on any phone. Your pages, menus and logo come with you. Page-builder layouts become plain, accessible pages. Preview it first, and undo it any time. Its security check tests the website against the Government Digital Presence Framework and fixes what can be fixed safely.</p>
 <div class="ggds-button-group">
 <a class="ggds-button ggds-with-icon" href="${repo}/releases/download/v${version}/${plugin}" download>${icon('download')}<span>Download GGDS Switch</span></a>
 <a class="ggds-button ggds-button--secondary ggds-with-icon" href="wordpress.html"><span>How it works</span>${icon('arrow-right')}</a>

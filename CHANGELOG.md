@@ -1,5 +1,11 @@
 # What's new
 
+## Unreleased
+
+### Documentation
+
+- The homepage says what is new: a section on the Government Digital Presence Framework (the pages it asks for, the check's evidence, the registers and forms, and the WordPress security check), "Get ready for the framework" in "Start here", the framework pages in "Make a whole website" and the security check in the WordPress section, and the number of framework clauses mapped in "Proof, not promises".
+
 ## Version 0.6.0 (draft, 16 December 2026)
 
 ### The Government Digital Presence Governance Framework

@@ -212,7 +212,7 @@ ${card('eye', 'Bigger words', 'Make the words as large as you need: nothing gets
 }
 
 // 6. The weaver's mark: the proof, counted as the page is made, in words anyone can follow.
-function mark({ components, patterns, icons, cssKb, jsKb }) {
+function mark({ components, patterns, icons, cssKb, jsKb, clauses }) {
   const ends = ['gold', 'red', 'green', 'inst'].map((c, i) => `<path class="wv-stroke-${c}" d="M300 ${20 + i * 8}C380 ${20 + i * 8} 420 ${-10 + i * 30} 600 ${-20 + i * 42}" pathLength="1"/><path class="wv-stroke-${c}" d="M300 ${20 + i * 8}C220 ${20 + i * 8} 180 ${-10 + i * 30} 0 ${-20 + i * 42}" pathLength="1"/>`).join('');
   const stat = (n, label, note) => `<div><dt>${label}</dt><dd>${n}${note ? `<span class="woven-label__note">${note}</span>` : ''}</dd></div>`;
   return `
@@ -223,7 +223,7 @@ function mark({ components, patterns, icons, cssKb, jsKb }) {
 <p class="ggds-measure">Every cloth carries its maker’s mark. Ours is proof: these checks run every time GGDS changes, and these numbers were counted when this page was made.</p>
 </div>
 <dl class="woven-label ggds-reveal ggds-reveal--scale">
-${stat(components, 'Ready-made parts')}${stat(patterns, 'Step-by-step guides')}${stat(icons, 'Icons')}${stat(`${cssKb} KB`, 'The look of every page', 'Smaller than one photo')}${stat(`${jsKb} KB`, 'Optional extras', 'Pages work without them')}${stat('Every change', 'Checked for accessibility', 'Against the world standard, WCAG 2.2 AA')}
+${stat(components, 'Ready-made parts')}${stat(patterns, 'Step-by-step guides')}${stat(icons, 'Icons')}${stat(`${cssKb} KB`, 'The look of every page', 'Smaller than one photo')}${stat(`${jsKb} KB`, 'Optional extras', 'Pages work without them')}${clauses ? stat(clauses, 'Framework clauses mapped', 'What GGDS gives for each') : ''}${stat('Every change', 'Checked for accessibility', 'Against the world standard, WCAG 2.2 AA')}
 </dl>
 <svg class="woven-mark__threads ggds-draw" viewBox="0 0 600 120" preserveAspectRatio="none" aria-hidden="true" focusable="false">${ends}</svg>
 <h3 class="woven-mark__cta ggds-reveal">Weave with us</h3>

@@ -21,7 +21,7 @@ import { starterModules } from './starter-bundle.mjs';
 import { SITE_SCHEMA } from './starter-site.mjs';
 import { BUILDER_CSS, builderBody } from './builder.mjs';
 import { highlightCode } from './highlight.mjs';
-import { frameworkTables } from './framework.mjs';
+import { FRAMEWORK, frameworkHome, frameworkTables } from './framework.mjs';
 import { STACKS, stackLogo, stacksSection } from './stacks.mjs';
 import { wordpressBody, wordpressHome } from './wordpress.mjs';
 import { LANGUAGES as GGDS_LANGUAGES, STRINGS as GGDS_STRINGS, TRANSLATIONS as GGDS_TRANSLATIONS } from '../packages/html/strings/build.mjs';
@@ -1255,7 +1255,7 @@ ${pager(null, { label: 'Get started as a developer', href: 'get-started/develope
   const gzKb = (buf) => (gzipSync(buf).length / 1024).toFixed(1);
   const jsDist = join(root, 'packages', 'js', 'dist');
   const wovenCounts = {
-    components: components.length, patterns: patterns.length, icons: iconCount,
+    components: components.length, patterns: patterns.length, icons: iconCount, clauses: FRAMEWORK.length,
     cssKb: gzKb(readFileSync(join(root, 'packages', 'css', 'dist', 'ggds.min.css'))),
     jsKb: gzKb(Buffer.concat(readdirSync(jsDist).filter((f) => f.endsWith('.js')).map((f) => readFileSync(join(jsDist, f))))),
   };
@@ -1292,6 +1292,7 @@ ${pager(null, { label: 'Get started as a developer', href: 'get-started/develope
     tasksLabel: 'Start here:',
     tasks: [
       { label: 'Get started', href: 'get-started.html' },
+      { label: 'Get ready for the framework', href: 'framework.html' },
       { label: 'Switch your WordPress website', href: 'wordpress.html#switch' },
       { label: 'Browse components', href: 'components/index.html' },
       { label: 'Choose your theme', href: 'themes.html' },
@@ -1379,7 +1380,7 @@ ${pager(null, { label: 'Get started as a developer', href: 'get-started/develope
 <div class="docs-starter__text">
 <p class="docs-starter__kicker">${icon('download', 'ggds-icon ggds-icon--sm')} Make a whole website</p>
 <h2 id="starter-h">Your institution's website, in five minutes</h2>
-<p class="ggds-measure">Give your institution's name, address, contact details and colour, and choose what it needs. You get a complete website: a homepage, services, an application from start to confirmation, a complaint form, news, publications, jobs, about and contact pages, search, and the accessibility, privacy and disclaimer pages. It comes with the server settings for security and speed, and a guide to putting it online on any hosting.</p>
+<p class="ggds-measure">Give your institution's name, address, contact details and colour, and choose what it needs. You get a complete website: a homepage, services, an application from start to confirmation, a complaint form, news, publications, jobs, about and contact pages, search, and the accessibility, privacy and disclaimer pages. It also has the pages the Government Digital Presence Framework asks for: leadership and structure, a Client Service Charter, Right to Information, procurement, laws and an archive. It comes with the server settings for security and speed, a guide to putting it online on any hosting, and the framework’s registers and forms, ready to fill in.</p>
 <div class="ggds-button-group">
 <a class="ggds-button ggds-with-icon" href="${base}builder.html"><span>Make your website</span>${icon('arrow-right')}</a>
 <a class="ggds-button ggds-button--secondary ggds-with-icon" href="${base}starter/index.html"><span>See an example</span>${icon('arrow-right')}</a>
@@ -1484,6 +1485,7 @@ ${list.map((sc) => `<section class="docs-scx" aria-labelledby="sc-${sc.slug}">
 </ul>` }));
   }
   writeFileSync(join(site, 'index.html'), shell({ title: 'Home', depth: 0, lead: `${homeHero}${wovenLead()}`, extraCss: ['assets/showcase-tiles.css', 'assets/home.css', 'assets/woven.css'], scripts: ['assets/home.js'], body: `${woven({ themes, themeSection: themeSection(themes), icon, counts: wovenCounts })}
+${frameworkHome(icon)}
 ${wordpressHome({ version, repo, icon })}
 ${inUse}
 ${seeItWork({ src: 'showcase/apply-start.html', title: 'Apply for a fishing licence: an example GGDS service page' })}
