@@ -706,7 +706,13 @@ export async function checkSite(pages, { reader, now = new Date(), live = false 
     const isSearch = (f) => /\srole\s*=\s*["']?search/i.test(tags(f, 'form')[0]) || tags(f, 'input').some((t) => /^search$/i.test(attr(t, 'type') ?? ''));
     const filtered = (f) => /<select\b/i.test(f) || tags(f, 'input').some((t) => /^(checkbox|radio)$/i.test(attr(t, 'type') ?? ''));
     const found = pages.flatMap((p) => forms(p.html).filter(isSearch).map((f) => ({ page: p, form: f })));
-    if (!found.length) return { status: 'fail', detail: 'no search on the pages checked (a <form role="search">, or a search box)' };
+    // None on the pages checked: follow a link named Search (in the header or footer of most websites).
+    for (const l of all.filter((x) => /^search\b/i.test(x.text) || /(^|\/)search(\.html?|\/)?$/i.test(new URL(x.url).pathname)).slice(0, 3)) {
+      if (found.length) break;
+      const p = await readPage(l.url, pages, reader);
+      if (p) found.push(...forms(p.html).filter(isSearch).map((f) => ({ page: p, form: f })));
+    }
+    if (!found.length) return { status: 'fail', detail: 'no search on the pages checked, or on a page they link to as Search (a <form role="search">, or a search box)' };
     const withFilters = found.find((f) => filtered(f.form));
     if (withFilters) return { status: 'pass', detail: `${withFilters.page.name}: a search with filters` };
     const targets = [...new Set(found.map((f) => reader.resolve(attr(tags(f.form, 'form')[0], 'action') || f.page.url, f.page.url)).filter(Boolean))];
