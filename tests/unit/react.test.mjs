@@ -235,7 +235,7 @@ test('the strings prop translates GGDS\'s own text, and stringsFor falls back to
   assert.match(html(h(g.Header, { name: 'A', nav: [], strings: marked })), /<span class="ggds-visually-hidden">\[x\] Menu<\/span>/);
   assert.match(html(h(g.Banner, { shortName: 'A', host: '<b>x</b>', official: true, strings: marked })), /\[x\] <strong>&lt;b&gt;x&lt;\/b&gt;<\/strong> is ours\./);
   assert.deepEqual(g.stringsFor('tw'), g.STRINGS, 'no Twi yet: all English');
-  assert.deepEqual(g.LANGUAGES.map((l) => l.code), ['en', 'tw', 'ee', 'gaa', 'ha', 'dag']);
+  assert.deepEqual(g.LANGUAGES.map((l) => l.code), ['en', 'tw', 'ee', 'gaa', 'ha', 'dag', 'fr']);
 });
 
 test('Page puts the page parts around <main> in GGDS order, and Feedback matches its examples', built, async () => {

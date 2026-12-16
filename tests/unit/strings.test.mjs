@@ -59,3 +59,8 @@ test('the Django catalogues hold every text, with its key as context', () => {
     assert.ok(existsSync(join(dir, code, 'LC_MESSAGES', 'django.mo')), `${code}: django.mo`);
   }
 });
+
+test('French is complete: every English text has a French one', () => {
+  assert.ok(LANGUAGES.some((l) => l.code === 'fr'), 'fr is in languages.json');
+  assert.deepEqual(Object.keys(STRINGS).filter((key) => !TRANSLATIONS.fr?.[key]), []);
+});
