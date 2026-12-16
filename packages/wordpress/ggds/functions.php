@@ -12,6 +12,7 @@ defined( 'ABSPATH' ) || exit;
 require get_template_directory() . '/inc/settings.php';
 require get_template_directory() . '/inc/parts.php';
 require get_template_directory() . '/inc/csp.php';
+require get_template_directory() . '/inc/standards.php';
 
 add_action(
 	'after_setup_theme',

@@ -21,6 +21,15 @@
     margin: 0 0 var(--ggds-space-1);
   }
 
+  /* "Page last reviewed", at the end of every page and post */
+  .ggds-page-meta {
+    margin: var(--ggds-space-8) 0 0;
+    padding-top: var(--ggds-space-4);
+    border-top: 1px solid var(--ggds-color-border-subtle);
+    color: var(--ggds-color-text-muted);
+    font-size: var(--ggds-font-size-sm);
+  }
+
   /* Images and captions from the editor */
   .ggds-prose img {
     max-width: 100%;
