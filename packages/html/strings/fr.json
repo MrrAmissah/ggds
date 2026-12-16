@@ -46,7 +46,6 @@
   "field.errorPrefix": "Erreur : ",
   "field.optional": " (facultatif)",
   "page.errorTitle": "Erreur : {title}",
-  "page.reviewed": "Dernière vérification de la page : {date}",
 
   "notice.info": "Information :",
   "notice.success": "Réussite :",
