@@ -27,7 +27,64 @@ export const DEFAULT_SITE = {
   forms: '',
   live: false,
   logo: '',
+  reviewed: '2026-12-16',
 };
+
+/**
+ * What only the made-up Example Agency has, to show these pages filled in: a real institution writes its own, and
+ * until it does its pages say plainly what is still to come.
+ */
+const EXAMPLE = {
+  rti: { log: [
+    { period: 'July to September 2026', date: '2026-10-15', received: '14', granted: '9', partly: '2', refused: '1', transferred: '1', pending: '1' },
+    { period: 'October to December 2026', date: '2026-12-15', received: '11', granted: '7', partly: '1', refused: '0', transferred: '1', pending: '2' },
+  ], disclosures: [{ title: 'Our organisational chart and the duties of each department', date: '2026-12-01', href: 'leadership.html' }, { title: 'Our fees and charges', date: '2026-12-01', href: 'fees.html' }] },
+  procurement: {
+    plan: 'Procurement plan 2027',
+    tenders: [{ title: 'Supply of office computers', ref: 'EA/GDS/2026/014', published: '2 December 2026', closes: '15 January 2027' }],
+    awards: [{ title: 'Cleaning services for the head office', supplier: 'Example Services Limited', amount: 'GH₵ 84,000', date: '30 October 2026' }],
+  },
+  redress: 'If we break one of these promises, tell the officer who served you, or make a complaint. A senior officer will look into it and reply within 10 working days. If you are still not happy, you can write to the Director-General, then to the Commission on Human Rights and Administrative Justice (CHRAJ).',
+};
+
+/** The social media platforms an institution may link from its footer (Volume II; Volume III D1.4). */
+export const SOCIAL_PLATFORMS = ['Facebook', 'X', 'LinkedIn', 'TikTok', 'YouTube', 'Instagram', 'WhatsApp channel'];
+
+/** Laws every public institution works under, on every website's Laws and regulations page. */
+export const COMMON_LAWS = [
+  { title: 'Constitution of the Republic of Ghana, 1992', type: 'Constitution', year: '1992' },
+  { title: 'Right to Information Act, 2019 (Act 989)', type: 'Act', year: '2019' },
+  { title: 'Data Protection Act, 2012 (Act 843)', type: 'Act', year: '2012' },
+  { title: 'Cybersecurity Act, 2020 (Act 1038)', type: 'Act', year: '2020' },
+  { title: 'Electronic Transactions Act, 2008 (Act 772)', type: 'Act', year: '2008' },
+  { title: 'Public Financial Management Act, 2016 (Act 921)', type: 'Act', year: '2016' },
+  { title: 'Public Procurement Act, 2003 (Act 663), as amended by Act 914', type: 'Act', year: '2003' },
+  { title: 'Public Records and Archives Administration Act, 1997 (Act 535)', type: 'Act', year: '1997' },
+];
+
+/** What an institution promises in its Client Service Charter, before it writes its own. */
+const CHARTER_PROMISES = [
+  'Treat everyone with courtesy and respect, and serve people in the order they arrive.',
+  'Answer the phone during opening hours, and reply to letters and emails within 5 working days.',
+  'Explain our decisions, and tell you how to ask us to look at a decision again.',
+  'Publish our fees, and never ask for money that is not on our list of fees.',
+  'Keep what you tell us private, under the Data Protection Act.',
+  'Make our services usable by everyone, including disabled people.',
+];
+
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+/** A date as written ("10 November 2026", "2026-11-10") → "2026-11-10", or '' when it is not a full date. */
+export function isoDate(v) {
+  const t = String(v ?? '').trim();
+  let m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(t);
+  if (m) return `${m[1]}-${m[2]}-${m[3]}`;
+  m = /^(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})$/.exec(t);
+  if (!m) return '';
+  const month = MONTHS.findIndex((x) => x.toLowerCase().startsWith(m[2].toLowerCase().slice(0, 3)));
+  return month < 0 ? '' : `${m[3]}-${String(month + 1).padStart(2, '0')}-${m[1].padStart(2, '0')}`;
+}
+/** "2026-12-16" → "16 December 2026". */
+export const longDate = (iso) => { const [y, mo, d] = iso.split('-').map(Number); return `${d} ${MONTHS[mo - 1]} ${y}`; };
 
 /** The parts a website can leave out. Their pages: partPages(). The other pages are on every website. */
 export const PARTS = [
@@ -44,8 +101,11 @@ const PART_PAGES = {
   publications: ['publications.html'], jobs: ['jobs.html'],
 };
 
-/** Pages every website has: the law and GGDS ask for some of them (accessibility, privacy, disclaimer). */
-export const ALWAYS = ['index.html', 'services.html', 'about.html', 'contact.html', 'contact-done.html', 'search.html', '404.html', 'accessibility.html', 'privacy.html', 'disclaimer.html'];
+/**
+ * Pages every website has: the law, Volume I's minimum content (Volume III B2.2) and GGDS ask for them: leadership
+ * and structure, the Client Service Charter, Right to Information, procurement, laws and the archive among them.
+ */
+export const ALWAYS = ['index.html', 'services.html', 'about.html', 'leadership.html', 'service-charter.html', 'rti.html', 'procurement.html', 'laws.html', 'archive.html', 'contact.html', 'contact-done.html', 'search.html', '404.html', 'accessibility.html', 'privacy.html', 'disclaimer.html'];
 
 export const SITE_FILE = 'ggds-site.json';
 export { KINDS };
@@ -77,6 +137,8 @@ function kindContent(kind) {
     publications: k.publications.items.map(([title, type, date]) => ({ title, type, date })),
     jobs: k.jobs.map(([title, place, terms, closes]) => ({ title, place, terms, closes })),
     about: { what: [...k.about.what], who: k.about.who, funded: k.about.funded },
+    leaders: k.leaders.map((x) => ({ name: '', ...x })),
+    structure: k.structure.map((x) => ({ ...x })),
   };
 }
 
@@ -118,6 +180,18 @@ export function normaliseSite(input = {}) {
   const list = (v, fallback, keys, need = 'title') => (Array.isArray(v)
     ? v.map((x) => (x && typeof x === 'object' ? Object.fromEntries(keys.map((key) => [key, key === 'body' ? para(x[key], '') : str(x[key], '')])) : null)).filter((x) => x && x[need])
     : fallback);
+  const obj = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? v : {});
+  const date = (v, fallback) => isoDate(v) || fallback;
+  const reviewed = date(site.reviewed, d.reviewed);
+  const domain = str(site.email, d.email).toLowerCase().split('@')[1] ?? 'example.gov.gh';
+  const isExample = !str(site.name, '') || str(site.name, '') === d.name;
+  const rti = obj(site.rti ?? (isExample ? EXAMPLE.rti : {}));
+  const proc = obj(site.procurement ?? (isExample ? EXAMPLE.procurement : {}));
+  const charter = obj(site.charter);
+  const a11y = obj(site.accessibility);
+  const privacy = obj(site.privacy);
+  const emergency = obj(site.emergency);
+  const url = (v) => (/^https:\/\/[^\s<>"]+$/.test(String(v ?? '').trim()) ? String(v).trim() : '');
   const about = site.about && typeof site.about === 'object'
     ? { what: items(site.about.what, k.about.what), who: para(site.about.who, ''), funded: para(site.about.funded, '') }
     : k.about;
@@ -140,10 +214,50 @@ export function normaliseSite(input = {}) {
     lede: str(site.lede, k.lede),
     services,
     fees,
-    news: list(site.news, k.news, ['title', 'type', 'date', 'summary', 'body']),
-    publications: list(site.publications, k.publications, ['title', 'type', 'date']),
+    news: list(site.news, k.news, ['title', 'type', 'date', 'summary', 'body', 'expires']),
+    publications: list(site.publications, k.publications, ['title', 'type', 'date', 'archived']),
     jobs: list(site.jobs, k.jobs, ['title', 'place', 'terms', 'closes']),
     about,
+    reviewed,
+    leaders: list(site.leaders, k.leaders, ['role', 'name', 'bio'], 'role'),
+    structure: list(site.structure, k.structure, ['name', 'does', 'reports'], 'name'),
+    charter: {
+      promises: items(charter.promises, CHARTER_PROMISES),
+      redress: para(charter.redress, isExample ? EXAMPLE.redress : ''),
+      reviewed: date(charter.reviewed, reviewed),
+    },
+    rti: {
+      officer: str(rti.officer, 'Right to Information officer'),
+      email: str(rti.email, `rti@${domain}`).toLowerCase(),
+      phone: str(rti.phone, ''),
+      log: list(rti.log, [], ['period', 'date', 'received', 'granted', 'partly', 'refused', 'transferred', 'pending'], 'period').map((r) => ({ ...r, date: isoDate(r.date) })),
+      disclosures: list(rti.disclosures, [], ['title', 'date', 'href']),
+    },
+    procurement: {
+      plan: str(proc.plan, ''),
+      tenders: list(proc.tenders, [], ['title', 'ref', 'published', 'closes', 'href']),
+      awards: list(proc.awards, [], ['title', 'supplier', 'amount', 'date']),
+    },
+    laws: list(site.laws, COMMON_LAWS, ['title', 'type', 'year', 'href']),
+    social: (Array.isArray(site.social) ? site.social : [])
+      .map((x) => ({ platform: SOCIAL_PLATFORMS.find((p) => p.toLowerCase() === String(x?.platform ?? '').trim().toLowerCase()) ?? '', url: url(x?.url) }))
+      .filter((x) => x.platform && x.url),
+    languages: (Array.isArray(site.languages) ? site.languages : [])
+      .map((x) => ({ code: str(x?.code, '').toLowerCase(), name: str(x?.name, ''), url: str(x?.url, '') }))
+      .filter((x) => /^[a-z]{2,3}(-[a-z0-9]{2,8})?$/.test(x.code) && x.code !== 'en' && x.name && x.url && !/^\s*javascript:/i.test(x.url)),
+    emergency: str(emergency.title, '') ? { title: str(emergency.title, ''), text: str(emergency.text, ''), url: str(emergency.url, '') } : null,
+    accessibility: {
+      checked: date(a11y.checked, reviewed),
+      method: para(a11y.method, 'We checked every page with @ggds/check, which tests against WCAG 2.2 AA, and by hand with a keyboard, a screen reader and a low-cost phone.'),
+      status: ['full', 'partial', 'none'].includes(a11y.status) ? a11y.status : 'full',
+      issues: items(a11y.issues, []),
+      next: date(a11y.next, ''),
+    },
+    privacy: {
+      officer: str(privacy.officer, 'Data Protection Officer'),
+      email: str(privacy.email, `privacy@${domain}`).toLowerCase(),
+      registration: str(privacy.registration, ''),
+    },
   };
 }
 
@@ -181,6 +295,11 @@ export function exampleWords(site) {
   if (s.parts.news && s.news.some((n) => k.news.some((m) => m.title === n.title))) out.push({ where: 'News and notices', what: 'the example news' });
   if (s.parts.publications && s.publications.some((n) => k.publications.some((m) => m.title === n.title))) out.push({ where: kindOf(s.kind).publications.label, what: 'the example documents' });
   if (s.parts.jobs && s.jobs.some((n) => k.jobs.some((m) => m.title === n.title))) out.push({ where: 'Jobs and tenders', what: 'the example jobs' });
+  const lead = [s.leaders.some((x) => !x.name) && 'the names of your leaders', same(s.structure, k.structure) && 'your organisational chart'].filter(Boolean);
+  if (lead.length) out.push({ where: 'Leadership and structure', what: lead.join(' and ') });
+  if (!s.rti.log.length) out.push({ where: 'Right to Information', what: 'your disclosure log, each quarter' });
+  if (!s.procurement.plan) out.push({ where: 'Procurement', what: 'your procurement plan' });
+  if (!s.charter.redress) out.push({ where: 'Client Service Charter', what: 'how people complain if you break a promise, and your own promises' });
   return out;
 }
 
@@ -210,6 +329,16 @@ export function checkSite(site, { themes = [] } = {}) {
   if (!HEX.test(s.theme) && themes.length && !themes.includes(s.theme)) out.push({ field: 'theme', message: 'Choose a theme from the list, or enter a colour like #006e35' });
   if (s.forms && !/^https:\/\/[^\s/]+(\/\S*)?$/.test(s.forms)) out.push({ field: 'forms', message: 'Enter the address your forms send to, starting https://' });
   if (s.live && s.host.endsWith('example.gov.gh')) out.push({ field: 'live', message: 'Change the address from example.gov.gh before the website goes live' });
+  (Array.isArray(raw.social) ? raw.social : []).forEach((x, i) => {
+    if (!str(x?.url, '')) return;
+    if (!SOCIAL_PLATFORMS.some((p) => p.toLowerCase() === str(x?.platform, '').toLowerCase())) out.push({ field: `soc-${i}-platform`, message: `Enter one of ${SOCIAL_PLATFORMS.join(', ')}` });
+    if (!/^https:\/\/[^\s<>"]+$/.test(str(x.url, ''))) out.push({ field: `soc-${i}-url`, message: 'Enter the account’s address, starting https://' });
+  });
+  (Array.isArray(raw.languages) ? raw.languages : []).forEach((x, i) => {
+    if (!str(x?.url, '') && !str(x?.name, '')) return;
+    if (!/^[a-z]{2,3}(-[a-z0-9]{2,8})?$/i.test(str(x?.code, ''))) out.push({ field: `lang-${i}-code`, message: 'Enter a language code, such as fr' });
+    if (!str(x?.url, '')) out.push({ field: `lang-${i}-url`, message: 'Enter the address of that version of the website' });
+  });
   return out;
 }
 
@@ -257,9 +386,25 @@ export const SITE_SCHEMA = {
       options: { type: 'array', items: { type: 'string' }, description: 'What people choose on the online form' },
       steps: { type: 'array', items: { type: 'array', items: { type: 'string' }, minItems: 2, maxItems: 2 }, description: 'What happens after they apply: [what, when]' } } } },
     fees: { type: 'object', properties: { caption: { type: 'string' }, lead: { type: 'string' }, columns: { type: 'array', items: { type: 'string' }, maxItems: 4 }, rows: { type: 'array', items: { type: 'array', items: { type: 'string' } } } } },
-    news: { type: 'array', items: { type: 'object', required: ['title'], properties: { title: { type: 'string' }, type: { type: 'string' }, date: { type: 'string' }, summary: { type: 'string' }, body: { type: 'string', description: 'The first item\'s article: paragraphs separated by a blank line' } } } },
-    publications: { type: 'array', items: { type: 'object', required: ['title'], properties: { title: { type: 'string' }, type: { type: 'string' }, date: { type: 'string' } } } },
+    news: { type: 'array', items: { type: 'object', required: ['title'], properties: { title: { type: 'string' }, type: { type: 'string' }, date: { type: 'string' }, expires: { type: 'string', description: 'After this date it moves to the archive' }, summary: { type: 'string' }, body: { type: 'string', description: 'The first item\'s article: paragraphs separated by a blank line' } } } },
+    publications: { type: 'array', items: { type: 'object', required: ['title'], properties: { title: { type: 'string' }, type: { type: 'string' }, date: { type: 'string' }, archived: { type: 'string', description: '"yes": no longer current, so on the archive page' } } } },
     jobs: { type: 'array', items: { type: 'object', required: ['title'], properties: { title: { type: 'string' }, place: { type: 'string' }, terms: { type: 'string' }, closes: { type: 'string' } } } },
     about: { type: 'object', properties: { what: { type: 'array', items: { type: 'string' } }, who: { type: 'string' }, funded: { type: 'string' } } },
+    reviewed: { type: 'string', format: 'date', description: 'When the pages were last reviewed, as YYYY-MM-DD: shown at the end of every page (Volume III B3.8)' },
+    leaders: { type: 'array', description: 'Leadership profiles (Volume I minimum content)', items: { type: 'object', required: ['role'], properties: { role: { type: 'string' }, name: { type: 'string' }, bio: { type: 'string' } } } },
+    structure: { type: 'array', description: 'The organisational chart: each part, what it does, and the part it reports to (empty for the top)', items: { type: 'object', required: ['name'], properties: { name: { type: 'string' }, does: { type: 'string' }, reports: { type: 'string' } } } },
+    charter: { type: 'object', description: 'The Client Service Charter', properties: { promises: { type: 'array', items: { type: 'string' } }, redress: { type: 'string', description: 'What people can do if a promise is broken' }, reviewed: { type: 'string', format: 'date' } } },
+    rti: { type: 'object', description: 'Right to Information (Act 989; Volume III B3.6)', properties: { officer: { type: 'string' }, email: { type: 'string', format: 'email' }, phone: { type: 'string' },
+      log: { type: 'array', description: 'The disclosure log, one row a quarter', items: { type: 'object', required: ['period'], properties: { period: { type: 'string', description: 'Such as October to December 2026' }, date: { type: 'string', format: 'date', description: 'When it was published' }, received: { type: 'string' }, granted: { type: 'string' }, partly: { type: 'string' }, refused: { type: 'string' }, transferred: { type: 'string' }, pending: { type: 'string' } } } },
+      disclosures: { type: 'array', description: 'Information published without being asked', items: { type: 'object', required: ['title'], properties: { title: { type: 'string' }, date: { type: 'string' }, href: { type: 'string' } } } } } },
+    procurement: { type: 'object', properties: { plan: { type: 'string', description: 'The procurement plan, such as "Procurement plan 2027"' },
+      tenders: { type: 'array', items: { type: 'object', required: ['title'], properties: { title: { type: 'string' }, ref: { type: 'string' }, published: { type: 'string' }, closes: { type: 'string' }, href: { type: 'string' } } } },
+      awards: { type: 'array', items: { type: 'object', required: ['title'], properties: { title: { type: 'string' }, supplier: { type: 'string' }, amount: { type: 'string' }, date: { type: 'string' } } } } } },
+    laws: { type: 'array', description: 'The laws and regulations the institution works under', items: { type: 'object', required: ['title'], properties: { title: { type: 'string' }, type: { type: 'string' }, year: { type: 'string' }, href: { type: 'string' } } } },
+    social: { type: 'array', description: 'Verified official social media accounts only (Volume III D1.4)', items: { type: 'object', required: ['platform', 'url'], properties: { platform: { enum: SOCIAL_PLATFORMS }, url: { type: 'string', pattern: '^https://' } } } },
+    languages: { type: 'array', description: 'The website in other languages (Volume III B2.6)', items: { type: 'object', required: ['code', 'name', 'url'], properties: { code: { type: 'string', description: 'Such as fr, tw or ee' }, name: { type: 'string', description: 'In that language, such as Français' }, url: { type: 'string' } } } },
+    emergency: { type: 'object', description: 'An emergency notice at the top of every page, while it applies', properties: { title: { type: 'string' }, text: { type: 'string' }, url: { type: 'string' } } },
+    accessibility: { type: 'object', description: 'The accessibility statement (Volume III E3.2, E3.4)', properties: { checked: { type: 'string', format: 'date' }, method: { type: 'string' }, status: { enum: ['full', 'partial', 'none'] }, issues: { type: 'array', items: { type: 'string' } }, next: { type: 'string', format: 'date' } } },
+    privacy: { type: 'object', properties: { officer: { type: 'string' }, email: { type: 'string', format: 'email' }, registration: { type: 'string', description: 'Registration number with the Data Protection Commission' } } },
   },
 };

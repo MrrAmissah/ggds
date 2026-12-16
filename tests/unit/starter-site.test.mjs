@@ -41,7 +41,7 @@ function assertLinksWork(files, label) {
 
 test('with no settings, the made-up Example Agency, as the preview and the release download show it', () => {
   const files = starterFiles({ version, theme: 'mocdti' });
-  assert.equal(html(files).length, 22);
+  assert.equal(html(files).length, 28);
   assert.match(files['index.html'], /<title>Example Agency<\/title>/);
   assert.match(files['index.html'], /href="ggds\/themes\/mocdti\.css"/);
   assert.match(files['index.html'], /noindex, nofollow/);
@@ -235,7 +235,9 @@ test('the builder says which words are still the example\'s, and none once they 
   const left = exampleWords({ kind: 'health' }).map((x) => x.where);
   assert.ok(left.includes('Homepage') && left.includes('Book an appointment') && left.includes('About us'), left.join(', '));
   const own = { kind: 'health', question: 'How can we help?', lede: 'Our own words.', services: [{ title: 'See a doctor', summary: 'Ours.' }],
-    about: { what: ['Ours.'] }, fees: { columns: ['A', 'B'], rows: [['x', 'y']] }, news: [{ title: 'Ours' }], publications: [{ title: 'Ours' }], jobs: [{ title: 'Ours' }] };
+    about: { what: ['Ours.'] }, fees: { columns: ['A', 'B'], rows: [['x', 'y']] }, news: [{ title: 'Ours' }], publications: [{ title: 'Ours' }], jobs: [{ title: 'Ours' }],
+    leaders: [{ role: 'Medical Director', name: 'Dr Ours' }], structure: [{ name: 'Board' }], rti: { log: [{ period: 'October to December 2026', date: '2026-12-15' }] },
+    procurement: { plan: 'Procurement plan 2027' }, charter: { redress: 'Tell us.' } };
   assert.deepEqual(exampleWords(own), []);
 });
 

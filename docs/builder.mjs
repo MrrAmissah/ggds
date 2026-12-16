@@ -192,7 +192,7 @@ ${nav(1)}
 
 <section class="wb__step" id="wb-step-pages" data-step="2" aria-labelledby="wb-step-pages-h" data-preview="about.html" hidden>
 <h2 id="wb-step-pages-h">Step 3 of 5: your other pages</h2>
-<p class="ggds-measure">Every website has a homepage, a page for each service, about us, contact us, search, and the accessibility, privacy and disclaimer pages. Choose the rest, and write their words.</p>
+<p class="ggds-measure">Every website has a homepage, a page for each service, about us, leadership and structure, a Client Service Charter, Right to Information, procurement, laws and regulations, an archive, contact us, search, and the accessibility, privacy and disclaimer pages: what Volume I of the Government Digital Presence Governance Framework asks every government website for. Choose the rest, and write their words.</p>
 <div class="ggds-field" data-field="parts">
 <fieldset class="ggds-fieldset">
 <legend class="ggds-fieldset__legend">What else your website needs</legend>
@@ -207,6 +207,43 @@ ${PARTS.filter((p) => p.id !== 'apply').map((p) => check(`part-${p.id}`, p.label
 ${text('about-what', 'What you do', { hint: 'One thing a line.', lines: true, rows: 4, path: 'about.what' })}
 ${text('about-who', 'Who runs you', { hint: 'Your board, your head, and who runs you day to day.', textarea: true, rows: 3, path: 'about.who' })}
 ${text('about-funded', 'How you are funded', { textarea: true, rows: 2, path: 'about.funded' })}
+</div>
+</details>
+<details class="ggds-disclosure" data-preview="leadership.html">
+<summary class="ggds-disclosure__summary">Leadership and structure</summary>
+<div class="ggds-disclosure__content">
+<p class="ggds-hint">Every government website shows who leads it and how it is organised. Add your leaders' names.</p>
+<h3>Who leads you</h3>
+<div id="wb-leaders" data-list="leaders"></div>
+<p><button class="ggds-button ggds-button--secondary" type="button" data-add="leaders">Add a leader</button></p>
+<h3>Your organisational chart</h3>
+<div id="wb-structure" data-list="structure"></div>
+<p><button class="ggds-button ggds-button--secondary" type="button" data-add="structure">Add a part</button></p>
+</div>
+</details>
+<details class="ggds-disclosure" data-preview="service-charter.html">
+<summary class="ggds-disclosure__summary">Client Service Charter</summary>
+<div class="ggds-disclosure__content">
+${text('charter-promises', 'What you promise', { hint: 'One promise a line. The time each service takes comes from its page.', lines: true, rows: 5, path: 'charter.promises' })}
+${text('charter-redress', 'If you break a promise', { hint: 'Who people tell, how quickly you reply, and who they can go to after you.', textarea: true, rows: 3, path: 'charter.redress' })}
+</div>
+</details>
+<details class="ggds-disclosure" data-preview="rti.html">
+<summary class="ggds-disclosure__summary">Right to Information</summary>
+<div class="ggds-disclosure__content">
+${text('rti-officer', 'Who handles requests', { hint: 'Such as Right to Information officer', width: 'long', path: 'rti.officer' })}
+${text('rti-email', 'Their email address', { hint: 'Left empty: rti@ at your email address\'s domain.', width: 'long', type: 'email', spellcheck: false, path: 'rti.email' })}
+${text('rti-phone', 'Their phone number (optional)', { width: 'medium', type: 'tel', path: 'rti.phone' })}
+<h3>Disclosure log</h3>
+<p class="ggds-hint">The requests you received each quarter, and what you did. Add a quarter at the end of each one.</p>
+<div id="wb-rtilog" data-list="rtilog"></div>
+<p><button class="ggds-button ggds-button--secondary" type="button" data-add="rtilog">Add a quarter</button></p>
+</div>
+</details>
+<details class="ggds-disclosure" data-preview="procurement.html">
+<summary class="ggds-disclosure__summary">Procurement</summary>
+<div class="ggds-disclosure__content">
+${text('procurement-plan', 'Your procurement plan', { hint: 'Such as Procurement plan 2027. Add tenders and awards as they happen, in ggds-site.json or on the page.', width: 'long', path: 'procurement.plan' })}
 </div>
 </details>
 <details class="ggds-disclosure" data-part="fees" data-preview="fees.html">
@@ -255,6 +292,29 @@ ${text('office1-lines', 'Its address', { hint: 'One line for each part, with the
 ${text('office2-name', 'Another office (optional)', { width: 'medium', field: 'offices', path: 'offices.1.name' })}
 ${text('office2-lines', 'Its address', { lines: true, rows: 3, field: 'offices', path: 'offices.1.lines' })}
 </fieldset>
+<details class="ggds-disclosure" data-preview="index.html">
+<summary class="ggds-disclosure__summary">Social media, languages and privacy</summary>
+<div class="ggds-disclosure__content">
+<h3>Your official social media accounts</h3>
+<p class="ggds-hint">Only accounts your institution has verified and recorded in its Digital Platform &amp; Social Media Register. Never a personal account. They are listed in the footer.</p>
+<div id="wb-social" data-list="social"></div>
+<p><button class="ggds-button ggds-button--secondary" type="button" data-add="social">Add an account</button></p>
+<h3>Your website in other languages</h3>
+<p class="ggds-hint">If you publish the website in French or a Ghanaian language too, each page links to it.</p>
+<div id="wb-languages" data-list="languages"></div>
+<p><button class="ggds-button ggds-button--secondary" type="button" data-add="languages">Add a language</button></p>
+${text('privacy-registration', 'Data Protection Commission registration number (optional)', { width: 'medium', path: 'privacy.registration' })}
+</div>
+</details>
+<details class="ggds-disclosure" data-preview="index.html">
+<summary class="ggds-disclosure__summary">Emergency notice</summary>
+<div class="ggds-disclosure__content">
+<p class="ggds-hint">Only while an emergency affects the people you serve: it is at the top of every page. Leave it empty the rest of the time.</p>
+${text('emergency-title', 'What is happening', { width: 'long', path: 'emergency.title' })}
+${text('emergency-text', 'What people should do (optional)', { textarea: true, rows: 2, path: 'emergency.text' })}
+${text('emergency-url', 'A page that says more (optional)', { width: 'long', path: 'emergency.url' })}
+</div>
+</details>
 <fieldset class="ggds-fieldset">
 <legend class="ggds-fieldset__legend">Your look</legend>
 <div class="ggds-field" data-field="logo">

@@ -30,7 +30,7 @@ if (root) {
   const themes = [...themeSelect.options].map((o) => o.value).filter((v) => v !== 'custom');
   const pageTitle = document.title;
   const STORE = 'ggds-website-builder';
-  const SECTIONS = ['home', 'services', 'fees', 'news', 'publications', 'jobs', 'about'];
+  const SECTIONS = ['home', 'services', 'fees', 'news', 'publications', 'jobs', 'about', 'leaders', 'structure'];
   const esc = (t) => String(t ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
   // ---- What people have typed ----------------------------------------------------------------------------------
@@ -39,7 +39,15 @@ if (root) {
     ...normaliseSite({ kind }),
     name: '', short: '', purpose: '', host: '', phone: '', hours: '', email: '', theme: themeSelect.value,
     offices: [{ name: 'Head office', lines: [] }, { name: '', lines: [] }],
+    // The made-up Example Agency's disclosure log, tenders and charter are not a real institution's to start from.
+    rti: { officer: 'Right to Information officer', email: '', phone: '', log: [], disclosures: [] },
+    procurement: { plan: '', tenders: [], awards: [] },
+    charter: { ...normaliseSite({ kind }).charter, redress: '' },
+    privacy: { officer: 'Data Protection Officer', email: '', registration: '' },
+    social: [], languages: [], emergency: { title: '', text: '', url: '' },
   });
+  /** Today, as YYYY-MM-DD: the date the pages were last reviewed, when the website is made. */
+  const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
   let state = blank();
   let edited = new Set(); // which words people have changed: a new kind of institution leaves those alone
   let step = 0;
@@ -67,6 +75,10 @@ if (root) {
     s.theme = themeSelect.value === 'custom' ? (normaliseHex(colour.value) ?? colour.value) : themeSelect.value;
     s.parts = { ...s.parts, apply: s.services.some((x) => x.online && x.title) };
     s.logo = logo?.path ?? '';
+    s.reviewed = today();
+    s.accessibility = { ...s.accessibility, checked: today() };
+    if (!s.emergency?.title) delete s.emergency;
+    for (const k of ['rti', 'privacy']) if (s[k] && !s[k].email) delete s[k].email; // from the email address's domain
     return s;
   }
   /** The settings for the preview: what is not typed yet is the example's. */
@@ -143,12 +155,35 @@ ${field(`news-${i}-body`, 'The full article (optional)', `news.${i}.body`, { hin
       empty: () => ({ title: '', type: 'Report', date: '' }),
       item: (x, i) => `<div class="wb__row">${field(`doc-${i}-title`, 'Title', `publications.${i}.title`)}${field(`doc-${i}-type`, 'Type', `publications.${i}.type`)}${field(`doc-${i}-date`, 'Published', `publications.${i}.date`)}<p>${remove('publications', i, `document ${i + 1}`)}</p></div>`,
     },
+    leaders: {
+      empty: () => ({ role: '', name: '', bio: '' }),
+      item: (x, i) => `<div class="wb__row">${field(`lead-${i}-role`, 'Role', `leaders.${i}.role`, { hint: 'Such as Director-General' })}${field(`lead-${i}-name`, 'Name', `leaders.${i}.name`)}${field(`lead-${i}-bio`, 'What they do', `leaders.${i}.bio`, { rows: 2 })}<p>${remove('leaders', i, `leader ${i + 1}`)}</p></div>`,
+    },
+    structure: {
+      empty: () => ({ name: '', does: '', reports: state.structure[0]?.name ?? '' }),
+      item: (x, i) => `<div class="wb__row">${field(`org-${i}-name`, 'Part of the institution', `structure.${i}.name`, { hint: 'A board, a directorate, a department' })}${field(`org-${i}-does`, 'What it does', `structure.${i}.does`)}${field(`org-${i}-reports`, 'Reports to', `structure.${i}.reports`, { hint: 'Its name exactly as typed above. Empty for the top.' })}<p>${remove('structure', i, `part ${i + 1}`)}</p></div>`,
+    },
+    rtilog: {
+      empty: () => ({ period: '', date: '', received: '', granted: '', partly: '', refused: '', transferred: '', pending: '' }),
+      item: (x, i) => `<div class="wb__item"><div class="wb__item-head"><h4>Quarter ${i + 1}</h4>${remove('rtilog', i, `quarter ${i + 1}`)}</div>
+<div class="wb__row">${field(`rti-${i}-period`, 'Quarter', `rti.log.${i}.period`, { hint: 'Such as October to December 2026' })}${field(`rti-${i}-date`, 'Published', `rti.log.${i}.date`, { hint: 'Such as 15 January 2027' })}</div>
+<div class="wb__row">${[['received', 'Requests received'], ['granted', 'Granted'], ['partly', 'Granted in part'], ['refused', 'Refused'], ['transferred', 'Transferred'], ['pending', 'Still open']].map(([k, l]) => field(`rti-${i}-${k}`, l, `rti.log.${i}.${k}`, { width: 'short' })).join('')}</div>
+</div>`,
+    },
+    social: {
+      empty: () => ({ platform: 'Facebook', url: '' }),
+      item: (x, i) => `<div class="wb__row">${field(`soc-${i}-platform`, 'Platform', `social.${i}.platform`, { hint: 'Facebook, X, LinkedIn, TikTok, YouTube, Instagram or WhatsApp channel' })}${field(`soc-${i}-url`, 'Address of the account', `social.${i}.url`, { hint: 'Starting https://', width: 'long' })}<p>${remove('social', i, `account ${i + 1}`)}</p></div>`,
+    },
+    languages: {
+      empty: () => ({ code: 'fr', name: 'Français', url: '' }),
+      item: (x, i) => `<div class="wb__row">${field(`lang-${i}-code`, 'Language code', `languages.${i}.code`, { hint: 'Such as fr, tw or ee', width: 'short' })}${field(`lang-${i}-name`, 'Its name, in that language', `languages.${i}.name`, { hint: 'Such as Français' })}${field(`lang-${i}-url`, 'Address of that version', `languages.${i}.url`, { hint: 'Such as https://www.example.gov.gh/fr/', width: 'long' })}<p>${remove('languages', i, `language ${i + 1}`)}</p></div>`,
+    },
     jobs: {
       empty: () => ({ title: '', place: '', terms: 'Full time', closes: '' }),
       item: (x, i) => `<div class="wb__row">${field(`job-${i}-title`, 'Job', `jobs.${i}.title`)}${field(`job-${i}-place`, 'Where', `jobs.${i}.place`)}${field(`job-${i}-terms`, 'Grade and hours', `jobs.${i}.terms`)}${field(`job-${i}-closes`, 'Closes', `jobs.${i}.closes`, { hint: 'Such as 20 November' })}<p>${remove('jobs', i, `job ${i + 1}`)}</p></div>`,
     },
   };
-  const listItems = (name) => (name === 'fees' ? state.fees.rows : state[name]);
+  const listItems = (name) => (name === 'fees' ? state.fees.rows : name === 'rtilog' ? (state.rti.log ??= []) : (state[name] ??= []));
   function renderList(name) {
     const box = form.querySelector(`[data-list="${name}"]`);
     // GGDS markup made from escaped text only.
@@ -295,7 +330,7 @@ ${field(`news-${i}-body`, 'The full article (optional)', `news.${i}.body`, { hin
     const fresh = normaliseSite({ kind });
     state.kind = kind;
     if (!edited.has('home')) { state.question = fresh.question; state.lede = fresh.lede; }
-    for (const k of ['services', 'fees', 'news', 'publications', 'jobs', 'about']) if (!edited.has(k)) state[k] = fresh[k];
+    for (const k of ['services', 'fees', 'news', 'publications', 'jobs', 'about', 'leaders', 'structure']) if (!edited.has(k)) state[k] = fresh[k];
     fillFields();
     renderLists();
     changed();

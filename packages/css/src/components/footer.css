@@ -95,6 +95,11 @@
   font-weight: var(--ggds-font-weight-bold);
 }
 
+/* The official social media accounts: a section whose heading is not a link, so it keeps the text colour. */
+.ggds-footer__social .ggds-footer__heading {
+  color: inherit;
+}
+
 .ggds-footer__list {
   display: grid;
   gap: var(--ggds-space-1);

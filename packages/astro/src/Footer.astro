@@ -14,12 +14,14 @@ interface Props {
   purpose?: string | undefined;
   contact?: { address?: string | undefined; email?: string | undefined; phone?: string | undefined; phoneHref?: string | undefined; moreHref?: string | undefined; moreLabel?: string | undefined };
   sections?: (Link & { links: Link[] })[];
+  /** The institution's verified official social media accounts, as a "Follow us" section (Volume III D1.4). */
+  social?: Link[] | undefined;
   bar?: Link[] | undefined;
   year?: number | undefined;
   class?: string | undefined;
   [attr: string]: unknown;
 }
-const { name, purpose, contact, sections = [], bar = [], year = new Date().getFullYear(), strings, class: extra = '', ...rest } = Astro.props;
+const { name, purpose, contact, sections = [], social = [], bar = [], year = new Date().getFullYear(), strings, class: extra = '', ...rest } = Astro.props;
 const s = { ...STRINGS, ...strings };
 ---
 <footer class:list={['ggds-footer', extra]} {...rest}>
@@ -46,6 +48,14 @@ const s = { ...STRINGS, ...strings };
           </ul>
         </nav>
       ))}
+      {social.length > 0 && (
+        <nav class="ggds-footer__section ggds-footer__social" aria-label={s['footer.followUs']}>
+          <p class="ggds-footer__heading">{s['footer.followUs']}</p>
+          <ul class="ggds-footer__list">
+            {social.map((l) => <li><a href={l.href} rel="me" {...(l.attrs ?? {})}>{l.label}</a></li>)}
+          </ul>
+        </nav>
+      )}
     </div>
   </div>
   <div class="ggds-footer__bottom">

@@ -11,6 +11,8 @@ export interface FooterProps extends HTMLAttributes<HTMLElement> {
   contact?: { address?: string; email?: string; phone?: string; phoneHref?: string; moreHref?: string; moreLabel?: string };
   /** Main sections, each with up to five of its most-used pages. */
   sections?: (FooterLink & { links: FooterLink[] })[];
+  /** The institution's verified official social media accounts, as a "Follow us" section (Volume III D1.4). */
+  social?: FooterLink[];
   /** Links in the bottom bar, such as Privacy and Accessibility. */
   bar?: FooterLink[];
   /** The copyright year. Default: this year. */
@@ -22,7 +24,7 @@ export interface FooterProps extends HTMLAttributes<HTMLElement> {
 }
 
 /** The footer: who runs the website, how to contact them, the main sections and the links every website must have. */
-export function Footer({ name, purpose, contact, sections = [], bar = [], year = new Date().getFullYear(), logo, strings, className, ...rest }: FooterProps) {
+export function Footer({ name, purpose, contact, sections = [], social = [], bar = [], year = new Date().getFullYear(), logo, strings, className, ...rest }: FooterProps) {
   return (
     <footer className={cx('ggds-footer', className)} {...rest}>
       <div className="ggds-container ggds-footer__main">
@@ -47,6 +49,14 @@ export function Footer({ name, purpose, contact, sections = [], bar = [], year =
               </ul>
             </nav>
           ))}
+          {social.length > 0 && (
+            <nav className="ggds-footer__section ggds-footer__social" aria-label={t(strings, 'footer.followUs')}>
+              <p className="ggds-footer__heading">{t(strings, 'footer.followUs')}</p>
+              <ul className="ggds-footer__list">
+                {social.map((l) => <li key={l.href}><a href={l.href} rel="me" {...l.attrs}>{l.label}</a></li>)}
+              </ul>
+            </nav>
+          )}
         </div>
       </div>
       <div className="ggds-footer__bottom">

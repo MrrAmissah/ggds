@@ -143,6 +143,16 @@
   margin-block-start: auto;
 }
 
+/* Page meta: when the page was last reviewed, at the end of its main content. Government websites show this so
+   people can trust the information is current (Volume III B3.8). */
+.ggds-page-meta {
+  margin-block: var(--ggds-space-12) 0;
+  padding-block-start: var(--ggds-space-4);
+  border-block-start: 1px solid var(--ggds-color-border-subtle);
+  color: var(--ggds-color-text-muted);
+  font-size: var(--ggds-font-size-sm);
+}
+
 /* Gaps: for stack, cluster, grid and with-aside. */
 .ggds-gap-1 { --ggds-gap: var(--ggds-space-1); }
 .ggds-gap-2 { --ggds-gap: var(--ggds-space-2); }

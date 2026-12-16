@@ -23,7 +23,7 @@ with ggds_current and the tab with ggds_tab (each an address); without them, the
 <main id="main" tabindex="-1"{% block main_class %} class="ggds-container ggds-main"{% endblock %}>
 {% block content %}{% endblock %}
 </main>
-{% block footer %}{% ggds_footer name=ggds_site.name purpose=ggds_site.purpose address=ggds_site.address email=ggds_site.email phone=ggds_site.phone contact_url=ggds_site.contact_url sections=ggds_site.sections links=ggds_site.links logo_url=ggds_site.logo_url logo_alt=ggds_site.logo_alt initials=ggds_site.initials %}{% endblock %}
+{% block footer %}{% ggds_footer name=ggds_site.name purpose=ggds_site.purpose address=ggds_site.address email=ggds_site.email phone=ggds_site.phone contact_url=ggds_site.contact_url sections=ggds_site.sections links=ggds_site.links logo_url=ggds_site.logo_url logo_alt=ggds_site.logo_alt initials=ggds_site.initials social=ggds_site.social %}{% endblock %}
 {% block tab_bar %}{% if ggds_site.tabs %}{% ggds_tab_bar ggds_site.tabs current=ggds_tab %}{% endif %}{% endblock %}
 {% block scripts %}{% endblock %}
 </body>
