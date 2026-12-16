@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       GGDS Switch
  * Plugin URI:        https://ghana-gds.github.io/ggds/
- * Description:       Turns an existing WordPress website into a GGDS government website: installs the GGDS theme, carries your logo, menus and details over, and cleans page-builder layouts into plain, accessible pages. Preview first; undo at any time. GGDS > Switch to GGDS, and GGDS > Tidy up content for placeholder pages such as "Hello world!".
+ * Description:       Turns an existing WordPress website into a GGDS government website: installs the GGDS theme, carries your logo, menus and details over, and cleans page-builder layouts into plain, accessible pages. Preview first; undo at any time. GGDS > Switch to GGDS, GGDS > Tidy up content for placeholder pages such as "Hello world!", and GGDS > Security, a check against the Volume III Implementation Standards with safe fixes you can undo.
  * Version:           0.5.0
  * Requires at least: 6.5
  * Requires PHP:      8.1
@@ -23,14 +23,17 @@ require GGDS_SWITCH_DIR . 'inc/clean.php';
 require GGDS_SWITCH_DIR . 'inc/scan.php';
 require GGDS_SWITCH_DIR . 'inc/switch.php';
 require GGDS_SWITCH_DIR . 'inc/tidy.php';
+require GGDS_SWITCH_DIR . 'inc/security.php';
 if ( is_admin() ) {
 	require GGDS_SWITCH_DIR . 'inc/menu.php';
 	require GGDS_SWITCH_DIR . 'inc/admin.php';
 	require GGDS_SWITCH_DIR . 'inc/tidy-admin.php';
+	require GGDS_SWITCH_DIR . 'inc/security-admin.php';
 }
 if ( defined( 'WP_CLI' ) && WP_CLI ) {
 	require GGDS_SWITCH_DIR . 'inc/cli.php';
 	require GGDS_SWITCH_DIR . 'inc/tidy-cli.php';
+	require GGDS_SWITCH_DIR . 'inc/security-cli.php';
 }
 
 // The preview (Appearance > Customise with GGDS, before the switch): every page as the switch would clean it, so
