@@ -2,7 +2,8 @@
 
 Turns an existing WordPress website into a [GGDS](https://ghana-gds.github.io/ggds/) government website: the official
 banner, a clear header and footer, a homepage built around what people come to do, and pages that are easy to read
-on any phone. Your pages, posts, menus and logo come with you. Preview first; undo at any time.
+on any phone. Your pages, posts, menus and logo come with you. Preview first; undo at any time. It also checks the
+website's security against the Volume III Implementation Standards (see [Security](#security)).
 
 Needs WordPress 6.5 or later and PHP 8.1 or later. The GGDS theme is inside the plugin: there is nothing else to
 download.
@@ -85,6 +86,49 @@ saved again. An unpublished page leaves the menus, and comes back to them on und
 The dashboard and the lists of pages and posts say when there is something to tidy up. `@ggds/check` finds the same
 things on the live website (`content.placeholder` and `content.wp-sample`), from the same list of phrases.
 
+## Security
+
+**GGDS > Security** checks the website against the Implementation Standards for government websites (*Volume III*,
+2026): a hardened website (B2.1), who can get in and how (F2.1, F2.3, F2.4), and the quarterly security review
+(F3.3). It works on any WordPress website, switched to GGDS or not. Only administrators (people who may manage
+options) can see it. Do it every quarter, and keep the result with your review.
+
+Each item says **Pass**, **Warning** or **Fail**, what was found, what to do, and the Volume III clause:
+
+| Check | What it looks for |
+|---|---|
+| XML-RPC | On, unless something has turned it off |
+| File editor in the dashboard | `DISALLOW_FILE_EDIT` not set |
+| Accounts with a default name | An account called "admin" or "administrator" |
+| Administrators | How many, and who. A warning above three |
+| Administrators who have not logged in for 90 days | From the day GGDS Switch is installed, it records each login. Before 90 days have passed it says "not known yet" |
+| Two-step verification | Fails when no two-step plugin is active (Two Factor, Wordfence, miniOrange, WP 2FA, Solid Security and others). With Two Factor, it lists each administrator who has not turned it on |
+| Updates for plugins and themes | Updates WordPress knows about and has not applied |
+| WordPress and PHP versions | Out of support, or an update waiting. PHP warns six months before its support ends |
+| Plugins and themes not in use | Installed but not active: delete them |
+| Errors shown on pages | `WP_DEBUG` on with errors displayed |
+| Finding usernames | `/?author=1` and the public users list (`/wp-json/wp/v2/users`) |
+| Activity log | No activity log plugin (Simple History, WP Activity Log, Stream) |
+
+Directory listing cannot be checked from inside WordPress: check it on the server (for Apache, `Options -Indexes`).
+
+**Fix what can be fixed safely** makes only the changes that are safe on any website, and each can be undone from
+"Recent changes":
+
+- turns off XML-RPC (it answers "403 Forbidden", and pages stop advertising it);
+- turns off the file editor, by defining `DISALLOW_FILE_EDIT`. If `wp-config.php` already sets it to `false`, that
+  wins: the check says so, and the line has to be changed there. A site's own code can decide instead, with the
+  `ggds_switch_disallow_file_edit` filter (in a must-use plugin, as it runs before other plugins load);
+- stops people finding usernames: `/?author=1` answers "page not found", the public users list and the users
+  sitemap are closed to people who are not logged in. Author pages found by their address still work, and the
+  editor still lists authors.
+
+It never deactivates or deletes plugins, themes or accounts: those are listed for a person to act on.
+
+**Export software record** downloads a spreadsheet (CSV) of WordPress, PHP, the database server, and every theme and
+plugin, with its version, whether it is in use and any update waiting: the record of the website's software
+components that B2.1 asks for.
+
 ## Many websites
 
 The same switch from WP-CLI:
@@ -100,6 +144,11 @@ wp ggds-switch tidy scan                # what GGDS > Tidy up content lists
 wp ggds-switch tidy apply --dry-run     # what the suggested choices would do; nothing is changed
 wp ggds-switch tidy apply               # do them
 wp ggds-switch tidy undo                # undo the latest change (or: tidy undo <id>, from tidy log)
+
+wp ggds-switch security                 # what GGDS > Security lists (--format=json for scripts)
+wp ggds-switch security --fix           # make the safe fixes
+wp ggds-switch security --undo          # undo the latest fix (or: --undo=<id>)
+wp ggds-switch security --software > software-record.csv
 ```
 
 ## Licence

@@ -1,15 +1,15 @@
 <?php
 /**
- * Where GGDS Switch is in WordPress: its own "GGDS" menu in the sidebar, with "Switch to GGDS" and "Tidy up content"
- * under it, so nobody has to look for it. Activating the plugin opens the Switch screen; the Plugins list links to
- * both screens; their old addresses under Tools still work.
+ * Where GGDS Switch is in WordPress: its own "GGDS" menu in the sidebar, with "Switch to GGDS", "Tidy up content" and
+ * "Security" under it, so nobody has to look for it. Activating the plugin opens the Switch screen; the Plugins list
+ * links to each screen; the old addresses of the first two, under Tools, still work.
  *
  * @package GGDS_Switch
  */
 
 defined( 'ABSPATH' ) || exit;
 
-/** A GGDS Switch screen's address: ggds-switch or ggds-tidy. */
+/** A GGDS Switch screen's address: ggds-switch, ggds-tidy or ggds-security. */
 function ggds_switch_url( string $page ): string {
 	return admin_url( 'admin.php?page=' . $page );
 }
@@ -24,15 +24,16 @@ add_action(
 		add_menu_page( 'Switch to GGDS', 'GGDS', 'switch_themes', 'ggds-switch', 'ggds_switch_screen', $icon, 59 );
 		add_submenu_page( 'ggds-switch', 'Switch to GGDS', 'Switch to GGDS', 'switch_themes', 'ggds-switch', 'ggds_switch_screen' );
 		add_submenu_page( 'ggds-switch', 'Tidy up content', 'Tidy up content', GGDS_TIDY_CAP, 'ggds-tidy', 'ggds_tidy_screen' );
+		add_submenu_page( 'ggds-switch', 'Security', 'Security', GGDS_SECURITY_CAP, 'ggds-security', 'ggds_security_screen' );
 	}
 );
 
-// Their styles and script, on these two screens only.
+// Their styles and script, on these screens only.
 add_action(
 	'admin_enqueue_scripts',
 	static function () {
 		$page = sanitize_key( wp_unslash( $_GET['page'] ?? '' ) ); // phpcs:ignore WordPress.Security.NonceVerification -- which screen, nothing more
-		if ( ! in_array( $page, array( 'ggds-switch', 'ggds-tidy' ), true ) ) {
+		if ( ! in_array( $page, array( 'ggds-switch', 'ggds-tidy', 'ggds-security' ), true ) ) {
 			return;
 		}
 		$main    = GGDS_SWITCH_DIR . 'ggds-switch.php';
@@ -75,7 +76,7 @@ add_action(
 	}
 );
 
-// The Plugins list: "Switch to GGDS" and "Tidy up content" under the plugin's name.
+// The Plugins list: "Switch to GGDS", "Tidy up content" and "Security" under the plugin's name.
 add_filter(
 	'plugin_action_links_' . plugin_basename( GGDS_SWITCH_DIR . 'ggds-switch.php' ),
 	static function ( array $links ): array {
@@ -85,6 +86,9 @@ add_filter(
 		}
 		if ( current_user_can( GGDS_TIDY_CAP ) ) {
 			$ours[] = '<a href="' . esc_url( ggds_switch_url( 'ggds-tidy' ) ) . '">' . esc_html( 'Tidy up content' ) . '</a>';
+		}
+		if ( current_user_can( GGDS_SECURITY_CAP ) ) {
+			$ours[] = '<a href="' . esc_url( ggds_switch_url( 'ggds-security' ) ) . '">' . esc_html( 'Security' ) . '</a>';
 		}
 		return array_merge( $ours, $links );
 	}

@@ -1,5 +1,6 @@
 # A throwaway WordPress with the GGDS theme and GGDS Switch (and, for the switch tests, a stand-in heavy theme and
-# page builder), for scripts/test-wordpress.mjs. Not for production.
+# page builder; for the security and standards tests, a stand-in Two Factor plugin and a "Services" type of
+# content), for scripts/test-wordpress.mjs. Not for production.
 name: ggds-wordpress-test
 services:
   db:
@@ -31,6 +32,8 @@ services:
       - ../ggds-switch:/var/www/html/wp-content/plugins/ggds-switch:ro
       - ./bloated:/var/www/html/wp-content/themes/bloated:ro
       - ./fake-builder:/var/www/html/wp-content/plugins/fake-builder:ro
+      - ./two-factor:/var/www/html/wp-content/plugins/two-factor:ro
+      - ./test-types:/var/www/html/wp-content/plugins/test-types:ro
   cli:
     # Pinned: WP-CLI 3.0 (December 2026) no longer sets up the stand-in website's logo the same way. Move to 3.x once
     # the set-up and GGDS Switch's own commands are checked with it.
@@ -49,5 +52,7 @@ services:
       - ../ggds-switch:/var/www/html/wp-content/plugins/ggds-switch:ro
       - ./bloated:/var/www/html/wp-content/themes/bloated:ro
       - ./fake-builder:/var/www/html/wp-content/plugins/fake-builder:ro
+      - ./two-factor:/var/www/html/wp-content/plugins/two-factor:ro
+      - ./test-types:/var/www/html/wp-content/plugins/test-types:ro
 volumes:
   wp:

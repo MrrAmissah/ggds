@@ -1,8 +1,10 @@
 // 3. Tidy up content (GGDS Switch), on its own fresh website: the Ministry of Communication's old problems
 // (tidy-fixture.mjs), then the screen (tests/wordpress/tidy.spec.ts), with the database checked between its steps:
 // the changes change statuses and nothing else, removed pages answer 410 Gone, and undo puts everything back. Then
-// the same from WP-CLI. Run by scripts/test-wordpress.mjs.
+// the same from WP-CLI. Run by scripts/test-wordpress.mjs. Then 4., GGDS > Security and the theme's Volume III
+// features, on another fresh website (security-tests.mjs).
 import assert from 'node:assert/strict';
+import { securityTests } from './security-tests.mjs';
 import { seedTidy } from './tidy-fixture.mjs';
 
 export async function tidyTests({ wp, playwright, install, url }) {
@@ -71,5 +73,5 @@ export async function tidyTests({ wp, playwright, install, url }) {
   const scan = JSON.parse(wp('ggds-switch', 'tidy', 'scan', '--format=json'));
   assert.ok(scan.items.some((i) => i.key === `post:${ids.sample}`), 'after undo, the scan finds the Sample Page again');
   console.log('wordpress: Tidy up content changed only statuses, answered 410 for removed pages, and undo put everything back');
-  return 0;
+  return securityTests({ wp, playwright, install, url });
 }

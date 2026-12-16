@@ -222,6 +222,10 @@ function ggds_footer(): string {
         </ul>
       </nav>';
 	}
+	$social = ggds_footer_social();
+	if ( '' !== $social ) {
+		$sections .= "\n      " . $social;
+	}
 	$bar = array();
 	foreach ( ggds_menu( 'legal' ) as $l ) {
 		$bar[] = '<li><a href="' . esc_url( $l['href'] ) . '">' . esc_html( $l['label'] ) . '</a></li>';
@@ -242,6 +246,31 @@ function ggds_footer(): string {
     </ul>
   </div>
 </footer>';
+}
+
+/**
+ * The institution's official social media accounts (Appearance > Customise > GGDS: official social media), as one
+ * more footer section: plain links with each platform's name, never icons alone (Volume III, D1.4). Nothing when
+ * no account is set.
+ */
+function ggds_footer_social(): string {
+	$links = array();
+	foreach ( ggds_social_accounts() as $key => [ $name ] ) {
+		$url = ggds_sanitize_social_url( get_theme_mod( 'ggds_social_' . $key, '' ) );
+		if ( '' !== $url ) {
+			$links[] = '<li><a href="' . esc_url( $url ) . '" rel="me">' . esc_html( $name ) . '</a></li>';
+		}
+	}
+	if ( ! $links ) {
+		return '';
+	}
+	$label = __( 'Follow us', 'ggds' );
+	return '<nav class="ggds-footer__section ggds-footer__social" aria-label="' . esc_attr( $label ) . '">
+        <p class="ggds-footer__heading">' . esc_html( $label ) . '</p>
+        <ul class="ggds-footer__list">
+          ' . implode( "\n          ", $links ) . '
+        </ul>
+      </nav>';
 }
 
 /** The tab bar on phones: Home, the first three main sections, and Search. */
