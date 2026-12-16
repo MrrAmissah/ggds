@@ -19,7 +19,8 @@ return by 31 March 2027. GGDS now gives them what the manual asks a website and 
 - New pattern: [Send people to a national platform](https://ghana-gds.github.io/ggds/patterns/going-to-a-national-platform.html), for handing people to Ghana.gov or another shared platform and back (C1.5, C2.1).
 - Publish a document: what makes a document, a video and audio accessible (E2.5, E2.4).
 - GGDS's own text in French, for a speaker to check before it is marked checked.
-- GGDS for WordPress and GGDS Switch: see below.
+- GGDS Switch has a **Security** screen (GGDS > Security, and `wp ggds-switch security`): a check of a WordPress website against Volume III, each item with its clause and what to do. It covers XML-RPC, the file editor, an account called "admin", how many administrators there are and who has not signed in for 90 days, two-step verification for every administrator (B2.1, F2.4), updates, out-of-support WordPress and PHP, unused plugins and themes, debug display, finding usernames, and an activity log. "Fix what can be fixed safely" turns off XML-RPC, the file editor and finding usernames, with undo. It never deactivates or deletes anything. "Export software record" downloads the B2.1 record of every component and its version.
+- GGDS for WordPress: every page says when it was last reviewed (`dcterms.modified` and "Page last reviewed"); search can be filtered by type, without JavaScript; and the Customiser lists official social media accounts in the footer's "Follow us".
 
 ### Fixed
 
