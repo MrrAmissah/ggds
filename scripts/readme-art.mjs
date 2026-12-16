@@ -235,4 +235,29 @@ write('stack.svg', `
   }).join('\n  ')}
   </g>
 </svg>`);
+// ---------------------------------------------------------------------------------------------------------------
+// Made in Ghana: a badge in the flag's colours, red, gold with the black star, and green (shields.io badges have
+// only two colours).
+const star = (cx, cy, r) => Array.from({ length: 10 }, (_, i) => {
+  const a = -Math.PI / 2 + (i * Math.PI) / 5;
+  const d = i % 2 ? r * 0.382 : r;
+  return `${(cx + d * Math.cos(a)).toFixed(2)},${(cy + d * Math.sin(a)).toFixed(2)}`;
+}).join(' ');
+const MADE = 56, STAR = 22, GHANA = 48;
+const bw = MADE + STAR + GHANA;
+write('made-in-ghana.svg', `
+<svg xmlns="http://www.w3.org/2000/svg" width="${bw}" height="20" viewBox="0 0 ${bw} 20" role="img" aria-labelledby="t">
+  <title id="t">Made in Ghana</title>
+  <clipPath id="r"><rect width="${bw}" height="20" rx="3"/></clipPath>
+  <g clip-path="url(#r)">
+    <rect width="${MADE}" height="20" fill="${RED}"/>
+    <rect x="${MADE}" width="${STAR}" height="20" fill="${GOLD}"/>
+    <rect x="${MADE + STAR}" width="${GHANA}" height="20" fill="${GREEN}"/>
+  </g>
+  <polygon points="${star(MADE + STAR / 2, 10.6, 7)}" fill="#000000"/>
+  <g fill="#ffffff" font-family="Verdana, Geneva, 'DejaVu Sans', sans-serif" font-size="11" text-anchor="middle">
+    <text x="${MADE / 2}" y="14">Made in</text>
+    <text x="${MADE + STAR + GHANA / 2}" y="14">Ghana</text>
+  </g>
+</svg>`);
 console.log('readme art: done');

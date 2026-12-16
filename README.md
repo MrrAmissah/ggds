@@ -257,4 +257,4 @@ institutions' logos are not part of the licence: see [`LICENSE.md`](LICENSE.md).
 trademarks of their owners, shown to say GGDS works with them; their shapes are from
 [Simple Icons](https://simpleicons.org/) (Angular's logo CC BY 4.0, Vue's CC BY-NC-SA 4.0).
 
-<p align="center"><img src="https://img.shields.io/badge/Made_in-Ghana-006b3f?labelColor=ce1126" alt="Made in Ghana"></p>
+<p align="center"><img src=".github/assets/made-in-ghana.svg" alt="Made in Ghana"></p>
