@@ -63,10 +63,34 @@
       ]
     },
     {
+      "key": "service-complaints",
+      "paths": [
+        "/complaints/"
+      ]
+    },
+    {
       "key": "weather",
       "paths": [
         "/warnings/",
         "/forecast/"
+      ]
+    },
+    {
+      "key": "programmes",
+      "paths": [
+        "/programmes/"
+      ]
+    },
+    {
+      "key": "procurement",
+      "paths": [
+        "/procurement/"
+      ]
+    },
+    {
+      "key": "careers",
+      "paths": [
+        "/careers/"
       ]
     }
   ],
@@ -88,7 +112,8 @@
           "consumer-help": true,
           "complaints": false,
           "industry-data": true,
-          "news": true
+          "news": true,
+          "service-complaints": true
         },
         "remit": {
           "summary": "Report cybercrime, online fraud and hacking; cybersecurity licences",
@@ -120,7 +145,7 @@
             },
             {
               "label": "Latest alerts",
-              "href": "/news-notices/?kind=notice"
+              "href": "/news-notices/?type=alert"
             },
             {
               "label": "Check a licence",
@@ -153,7 +178,7 @@
             {
               "title": "Read the latest alerts",
               "body": "CERT-GH alerts on current scams and threats, with what to do.",
-              "href": "/news-notices/?kind=notice",
+              "href": "/news-notices/?type=alert",
               "art": "other"
             }
           ]
@@ -203,7 +228,7 @@
               },
               {
                 "label": "Latest alerts from CERT-GH",
-                "href": "/news-notices/?kind=notice"
+                "href": "/news-notices/?type=alert"
               },
               {
                 "label": "Advisories: staying safe online",
@@ -276,8 +301,12 @@
             "description": "CERT-GH alerts, press releases, news and events",
             "children": [
               {
-                "label": "Alerts and press releases",
-                "href": "/news-notices/?kind=notice"
+                "label": "Alerts",
+                "href": "/news-notices/?type=alert"
+              },
+              {
+                "label": "Press releases",
+                "href": "/news-notices/?type=press_release"
               },
               {
                 "label": "News",
@@ -299,6 +328,10 @@
               {
                 "label": "Contact the CSA",
                 "href": "/about/contact/"
+              },
+              {
+                "label": "Make a complaint",
+                "href": "/complaints/"
               },
               {
                 "label": "Mandate, vision and values",
@@ -600,6 +633,7 @@
           "complaints": false,
           "industry-data": false,
           "news": true,
+          "service-complaints": true,
           "type-approval": false
         },
         "remit": {
@@ -746,6 +780,10 @@
                 "href": "/about/contact/"
               },
               {
+                "label": "Make a complaint",
+                "href": "/complaints/"
+              },
+              {
                 "label": "About GDCL",
                 "href": "/about/"
               },
@@ -798,7 +836,8 @@
           "consumer-help": false,
           "complaints": false,
           "industry-data": true,
-          "news": true
+          "news": true,
+          "service-complaints": true
         },
         "remit": {
           "summary": ".gh domain names: getting one, who owns one, and disputes",
@@ -1005,6 +1044,10 @@
               {
                 "label": "Contact GDNR",
                 "href": "/about/contact/"
+              },
+              {
+                "label": "Make a complaint",
+                "href": "/complaints/"
               }
             ]
           }
@@ -1021,17 +1064,19 @@
           "legalName": "Ghana Investment Fund for Electronic Communications",
           "shortName": "GIFEC",
           "themeColor": "#003f87",
-          "purposeStatement": "We bring phone and internet coverage, ICT centres and digital skills to underserved and unserved communities in Ghana."
+          "purposeStatement": "We bring phone and internet coverage, ICT centres and digital skills to places in Ghana that have little or none."
         },
         "modules": {
-          "services": true,
+          "services": false,
+          "programmes": true,
           "type-approval": false,
           "regulation": true,
           "consultations": true,
           "consumer-help": false,
           "complaints": false,
           "industry-data": false,
-          "news": true
+          "news": true,
+          "service-complaints": true
         },
         "remit": {
           "summary": "Phone and internet coverage for rural communities; ICT centres, school labs and digital skills programmes",
@@ -1040,7 +1085,7 @@
               "label": "Phone or internet coverage for a rural community"
             },
             {
-              "label": "Learn to code with One Million Coders"
+              "label": "One Million Coders: ICT centres and laptops for the training"
             },
             {
               "label": "Girls in ICT and coding for girls"
@@ -1062,15 +1107,15 @@
           "shortcuts": [
             {
               "label": "No network in my village",
-              "href": "/services/rural-telephony-project/"
+              "href": "/programmes/rural-telephony-project/"
             },
             {
               "label": "Register for One Million Coders",
-              "href": "/services/one-million-coders/"
+              "href": "/programmes/one-million-coders/"
             },
             {
               "label": "Girls in ICT",
-              "href": "/services/girls-in-ict/"
+              "href": "/programmes/girls-in-ict/"
             },
             {
               "label": "Projects near you",
@@ -1081,13 +1126,13 @@
             {
               "title": "No network in your community?",
               "body": "The Rural Telephony Project and how to tell GIFEC about a community without coverage.",
-              "href": "/services/rural-telephony-project/",
+              "href": "/programmes/rural-telephony-project/",
               "art": "telecommunications"
             },
             {
               "title": "Learn to code",
               "body": "Free courses with the One Million Coders Programme. Register with your Ghana Card.",
-              "href": "/services/one-million-coders/",
+              "href": "/programmes/one-million-coders/",
               "art": "standards"
             },
             {
@@ -1106,37 +1151,25 @@
         },
         "nav": [
           {
-            "section": "/services/",
+            "section": "/programmes/",
             "label": "Programmes",
             "description": "Phone coverage for rural communities, ICT for schools and communities, and digital skills",
             "children": [
               {
                 "label": "All programmes",
-                "href": "/services/"
-              },
-              {
-                "label": "Rural connectivity",
-                "href": "/services/?category=rural-connectivity"
+                "href": "/programmes/"
               },
               {
                 "label": "Rural Telephony Project",
-                "href": "/services/rural-telephony-project/"
-              },
-              {
-                "label": "Cyberlabs: ICT for schools and communities",
-                "href": "/services/?category=cyberlabs"
-              },
-              {
-                "label": "Digital skills",
-                "href": "/services/?category=ict-capacity-building"
+                "href": "/programmes/rural-telephony-project/"
               },
               {
                 "label": "Learn to code: One Million Coders",
-                "href": "/services/one-million-coders/"
+                "href": "/programmes/one-million-coders/"
               },
               {
                 "label": "Girls in ICT",
-                "href": "/services/girls-in-ict/"
+                "href": "/programmes/girls-in-ict/"
               },
               {
                 "label": "Take part in a programme",
@@ -1145,10 +1178,6 @@
               {
                 "label": "Projects near you",
                 "href": "/about/projects/"
-              },
-              {
-                "label": "Online portals",
-                "href": "/services/portals/"
               }
             ]
           },
@@ -1199,6 +1228,10 @@
               {
                 "label": "Contact GIFEC",
                 "href": "/about/contact/"
+              },
+              {
+                "label": "Make a complaint",
+                "href": "/complaints/"
               },
               {
                 "label": "About GIFEC",
@@ -1760,7 +1793,7 @@
           "legalName": "Ghana-India Kofi Annan Centre of Excellence in ICT",
           "shortName": "GI-KACE",
           "themeColor": "#0808af",
-          "purposeStatement": "We train people in ICT, carry out ICT research and innovation, and provide ICT consultancy in Ghana."
+          "purposeStatement": "We teach digital skills, do research and give advice on technology in Ghana."
         },
         "modules": {
           "services": true,
@@ -1793,7 +1826,7 @@
       "site": {
         "home": {
           "heading": "Learn ICT skills, or get ICT help for your organisation",
-          "lede": "Courses and certifications, free digital skills programmes, software testing and consultancy from Ghana's first Advanced Information Technology Institute.",
+          "lede": "Take a course, join a free digital skills programme, or get your software tested.",
           "tasksHeading": "What people come to GI-KACE for",
           "shortcuts": [
             {
@@ -1992,6 +2025,8 @@
           "complaints": false,
           "industry-data": false,
           "news": true,
+          "service-complaints": true,
+          "procurement": true,
           "hub": true,
           "grievances": true
         }
@@ -2037,8 +2072,12 @@
                 "href": "/news-notices/?kind=news"
               },
               {
-                "label": "Press releases and tenders",
+                "label": "Press releases",
                 "href": "/news-notices/?kind=notice"
+              },
+              {
+                "label": "Tenders and procurement",
+                "href": "/procurement/"
               },
               {
                 "label": "Speeches and newsletters",
@@ -2079,6 +2118,10 @@
               {
                 "label": "Contact the Ministry",
                 "href": "/about/contact/"
+              },
+              {
+                "label": "Make a complaint",
+                "href": "/complaints/"
               }
             ]
           }
@@ -2320,7 +2363,7 @@
           "legalName": "National Information Technology Agency",
           "shortName": "NITA",
           "themeColor": "#00342b",
-          "purposeStatement": "We regulate information technology in Ghana, set the ICT standards government systems must follow, certify IT professionals and service providers, and run shared digital infrastructure for government."
+          "purposeStatement": "We set the rules for information technology in Ghana. We certify IT workers and companies, and we run shared technology for government."
         },
         "modules": {
           "services": true,
@@ -2330,7 +2373,8 @@
           "consumer-help": true,
           "complaints": false,
           "industry-data": false,
-          "news": true
+          "news": true,
+          "service-complaints": true
         },
         "remit": {
           "summary": "IT certification, government ICT standards, e-government infrastructure and GovCERT",
@@ -2359,7 +2403,7 @@
       "site": {
         "home": {
           "heading": "What do you need from NITA?",
-          "lede": "Certification for IT professionals and companies, ICT standards for government, and GovCERT.",
+          "lede": "Get certified as an IT worker or company, find the standards government systems must meet, or report a cyber attack.",
           "tasksHeading": "Most-used services",
           "shortcuts": [
             {
@@ -2547,6 +2591,10 @@
               {
                 "label": "Contact NITA",
                 "href": "/about/contact/"
+              },
+              {
+                "label": "Make a complaint",
+                "href": "/complaints/"
               },
               {
                 "label": "About NITA",

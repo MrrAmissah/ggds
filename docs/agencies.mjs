@@ -34,6 +34,9 @@ const SECTIONS = [
     { label: 'Find a service', href: '/services/' }, { label: 'Licences and authorisations', href: '/services/?service_type=licence' },
     { label: 'Get equipment approved', href: '/services/type-approval/' }, { label: 'Fees and charges', href: '/services/fees/' },
     { label: 'Application portals', href: '/services/portals/' }] },
+  { label: 'Programmes', href: '/programmes/', icon: 'services', description: 'What we run, who it is for and what it has delivered', children: [
+    { label: 'All programmes', href: '/programmes/' }, { label: 'Running now', href: '/programmes/?status=active' },
+    { label: 'Completed', href: '/programmes/?status=completed' }] },
   { label: 'Consumer help', href: '/consumer-help/', icon: 'help', description: 'Complaints, your rights and common problems', children: [
     { label: 'Make or escalate a complaint', href: '/consumer-help/complaints/' }, { label: 'Check a complaint', href: '/consumer-help/complaints/status/' },
     { label: 'Frequently asked questions', href: '/consumer-help/faqs/' }, { label: 'Check if equipment is approved', href: '/services/type-approval/equipment/' },
@@ -47,7 +50,9 @@ const SECTIONS = [
     { label: 'Official notices', href: '/news-notices/?kind=notice' }, { label: 'News', href: '/news-notices/?kind=news' },
     { label: 'Events', href: '/news-notices/?kind=event' }, { label: 'Publications', href: '/news-notices/?kind=publication' }] },
   { label: 'About & contact', href: '/about/', icon: 'building', description: 'Contact details, offices, mandate, leadership and careers', children: [
-    { label: 'Contact the {short}', href: '/about/contact/' }, { label: 'Offices', href: '/about/contact/#offices' }, { label: 'Mandate & values', href: '/about/' }] },
+    { label: 'Contact the {short}', href: '/about/contact/' }, { label: 'Offices', href: '/about/contact/#offices' },
+    { label: 'Make a complaint', href: '/complaints/' }, { label: 'Mandate & values', href: '/about/' },
+    { label: 'Procurement & tenders', href: '/procurement/' }, { label: 'Careers', href: '/careers/' }] },
 ];
 
 // The phone tab bar's middle tabs, in the platform's order (TabBar.astro); the first three the agency has switched on.

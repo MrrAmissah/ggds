@@ -7,7 +7,7 @@
       "name": "Ministry of Communication, Digital Technology and Innovations",
       "shortName": "MoCDTI",
       "color": "#005f8f",
-      "status": "build",
+      "status": "live",
       "source": "agencies/mocdti/profile.json"
     },
     {
@@ -23,7 +23,7 @@
       "name": "Data Protection Commission",
       "shortName": "DPC",
       "color": "#1276bc",
-      "status": "build",
+      "status": "live",
       "source": "agencies/dpc/profile.json"
     },
     {
@@ -47,7 +47,7 @@
       "name": "Ghana Investment Fund for Electronic Communications",
       "shortName": "GIFEC",
       "color": "#003f87",
-      "status": "build",
+      "status": "live",
       "source": "agencies/gifec/profile.json"
     },
     {
@@ -87,7 +87,7 @@
       "name": "National Information Technology Agency",
       "shortName": "NITA",
       "color": "#00342b",
-      "status": "build",
+      "status": "live",
       "source": "agencies/nita/profile.json"
     },
     {
