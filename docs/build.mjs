@@ -21,6 +21,7 @@ import { starterModules } from './starter-bundle.mjs';
 import { SITE_SCHEMA } from './starter-site.mjs';
 import { BUILDER_CSS, builderBody } from './builder.mjs';
 import { highlightCode } from './highlight.mjs';
+import { frameworkTables } from './framework.mjs';
 import { STACKS, stackLogo, stacksSection } from './stacks.mjs';
 import { wordpressBody, wordpressHome } from './wordpress.mjs';
 import { LANGUAGES as GGDS_LANGUAGES, STRINGS as GGDS_STRINGS, TRANSLATIONS as GGDS_TRANSLATIONS } from '../packages/html/strings/build.mjs';
@@ -238,7 +239,7 @@ ${footer({
       ? { label: 'Examples', href: `${base}agencies/index.html`, links: [{ label: 'Example sites', href: `${base}agencies/index.html` }, { label: 'Register of government websites', href: `${base}register.html` }] }
       : { label: 'Examples', href: `${base}showcase/index.html`, links: [{ label: 'Showcase: what you can build', href: `${base}showcase/index.html` }, { label: 'Register of government websites', href: `${base}register.html` }] },
     { label: 'About GGDS', href: `${base}changelog.html`, links: [{ label: 'What\u2019s new', href: `${base}changelog.html` }, { label: 'Contribute', href: `${base}contribute.html` }, { label: 'Versions and support', href: `${base}versions.html` }, { label: 'Fast pages', href: `${base}performance.html` }, { label: 'Accessibility statement', href: `${base}accessibility.html` }, { label: 'Search', href: `${base}search.html` }] },
-    { label: 'Standard', href: `${base}service-standard.html`, links: [{ label: 'Service Standard', href: `${base}service-standard.html` }, { label: 'Maturity model', href: `${base}maturity-model.html` }, { label: 'Buying a website or service', href: `${base}buying.html` }, { label: 'Accessibility conformance', href: `${base}conformance.html` }, { label: 'Testing with people', href: `${base}research-plan.html` }] },
+    { label: 'Standard', href: `${base}service-standard.html`, links: [{ label: 'Service Standard', href: `${base}service-standard.html` }, { label: 'Government Digital Presence Framework', href: `${base}framework.html` }, { label: 'Social media and digital presence', href: `${base}digital-presence.html` }, { label: 'Maturity model', href: `${base}maturity-model.html` }, { label: 'Buying a website or service', href: `${base}buying.html` }, { label: 'Accessibility conformance', href: `${base}conformance.html` }, { label: 'Testing with people', href: `${base}research-plan.html` }] },
   ],
   bar: [['Code licence: Apache-2.0', `${base}index.html#licence`]],
 })}`;
@@ -962,7 +963,8 @@ writeFileSync(join(site, 'register.html'), shell({ title: 'Register of governmen
 for (const f of readdirSync(join(root, 'docs', 'pages')).filter((f) => f.endsWith('.html'))) {
   const slug = f.slice(0, -5);
   const g = meta(readFileSync(join(root, 'docs', 'pages', f), 'utf8'));
-  const body = forExamples(g.body).replaceAll('${version}', version).replaceAll('${repo}', repo);
+  // {{FRAMEWORK_TABLE}}: the clause tables of the Government Digital Presence Framework (docs/framework.mjs).
+  const body = forExamples(g.body).replace('{{FRAMEWORK_TABLE}}', () => frameworkTables(esc)).replaceAll('${version}', version).replaceAll('${repo}', repo);
   writeFileSync(join(site, f), shell({ title: g.data.title, depth: 0, feedback: { source: `docs/pages/${f}` }, body: `
 <h1>${esc(g.data.title)}</h1>
 ${g.data.lead ? `<p class="ggds-lead ggds-measure">${esc(g.data.lead)}</p>\n` : ''}${withContents(`<div class="ggds-prose">\n${body}\n</div>`)}` }));

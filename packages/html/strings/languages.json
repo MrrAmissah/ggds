@@ -6,6 +6,7 @@
     { "code": "ee", "name": "Ewe", "own": "Eʋegbe", "checked": false },
     { "code": "gaa", "name": "Ga", "own": "Gã", "checked": false },
     { "code": "ha", "name": "Hausa", "own": "Hausa", "checked": false },
-    { "code": "dag", "name": "Dagbani", "own": "Dagbanli", "checked": false }
+    { "code": "dag", "name": "Dagbani", "own": "Dagbanli", "checked": false },
+    { "code": "fr", "name": "French", "own": "Français", "checked": false }
   ]
 }

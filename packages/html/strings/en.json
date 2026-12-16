@@ -46,11 +46,13 @@
   "field.errorPrefix": "Error: ",
   "field.optional": " (optional)",
   "page.errorTitle": "Error: {title}",
+  "page.reviewed": "Page last reviewed: {date}",
 
   "notice.info": "Information:",
   "notice.success": "Success:",
   "notice.warning": "Warning:",
   "notice.danger": "Important:",
+  "notice.emergency": "Emergency",
 
   "summaryList.notGiven": "Not given",
   "summaryList.change": "Change",
