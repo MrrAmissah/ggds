@@ -206,15 +206,16 @@ function shell({ title, depth, body, extraCss = [], bare = false, current = '', 
   // The woven thread through the documentation site (docs/woven.mjs); never on an example or a service, which stay still.
   const woven = bare ? [] : [`${base}assets/woven-site.css`];
   const css = [...new Set([`${base}assets/ggds.css`, ...siteTheme, `${base}assets/docs.css`, ...woven, ...extraCss])].map((h) => `<link rel="stylesheet" href="${h}">`).join('\n  ');
+  // The menu: one item for each reason people come, each a section with its own page. Every page marks its section
+  // (current), so people always know where they are. Themes and icons are part of Foundations; the builder,
+  // WordPress, the showcase and the example sites are part of Make a website; the framework leads Standards.
   const docsNav = [
     { label: 'Get started', href: `${base}get-started.html` },
-    { label: 'Foundations', href: `${base}foundations.html` },
-    { label: 'Themes', href: `${base}themes.html` },
+    { label: 'Make a website', href: `${base}make-a-website.html` },
     { label: 'Components', href: `${base}components/index.html` },
     { label: 'Patterns', href: `${base}patterns/index.html` },
-    { label: 'Showcase', href: `${base}showcase/index.html` },
-    { label: 'WordPress', href: `${base}wordpress.html` },
-    ...(EXAMPLES ? [{ label: 'Example sites', href: `${base}agencies/index.html` }] : []),
+    { label: 'Foundations', href: `${base}foundations.html` },
+    { label: 'Standards', href: `${base}standards.html` },
   ];
   const content = bare ? body : `<a class="ggds-skip-link" href="#main">Skip to main content</a>
 <div class="docs-draft"><p class="ggds-container"><strong>This is a draft (version ${version}).</strong> <span class="docs-draft__more">The National Information Technology Agency (NITA) plans to make GGDS official guidance for government websites after independent accessibility testing.</span> <a href="${base}versions.html">What this means</a></p></div>
@@ -233,13 +234,12 @@ ${footer({
   logo: '<span class="ggds-header__monogram" aria-hidden="true">GGDS</span>',
   purpose: 'Ready-made styles and page parts for Government of Ghana websites, maintained by the National Information Technology Agency (NITA).',
   sections: [
-    { label: 'Design system', href: `${base}index.html`, links: [{ label: 'Get started', href: `${base}get-started.html` }, { label: 'For developers', href: `${base}get-started/developers.html` }, { label: 'Tutorial', href: `${base}get-started/tutorial.html` }, { label: 'WordPress', href: `${base}wordpress.html` }, { label: 'For designers', href: `${base}get-started/designers.html` }, { label: 'Foundations', href: `${base}foundations.html` }, { label: 'Icons', href: `${base}icons.html` }, { label: 'Themes', href: `${base}themes.html` }] },
-    { label: 'Components', href: `${base}components/index.html`, links: [...GROUPS.map((g) => ({ label: g, href: `${base}components/index.html#${slugify(g)}` })), { label: 'Patterns', href: `${base}patterns/index.html` }] },
-    EXAMPLES
-      ? { label: 'Examples', href: `${base}agencies/index.html`, links: [{ label: 'Example sites', href: `${base}agencies/index.html` }, { label: 'Register of government websites', href: `${base}register.html` }] }
-      : { label: 'Examples', href: `${base}showcase/index.html`, links: [{ label: 'Showcase: what you can build', href: `${base}showcase/index.html` }, { label: 'Register of government websites', href: `${base}register.html` }] },
+    { label: 'Get started', href: `${base}get-started.html`, links: [{ label: 'Get started', href: `${base}get-started.html` }, { label: 'For developers', href: `${base}get-started/developers.html` }, { label: 'For designers', href: `${base}get-started/designers.html` }, { label: 'Tutorial', href: `${base}get-started/tutorial.html` }] },
+    { label: 'Make a website', href: `${base}make-a-website.html`, links: [{ label: 'Make your website', href: `${base}builder.html` }, { label: 'WordPress', href: `${base}wordpress.html` }, EXAMPLES ? { label: 'Example sites', href: `${base}agencies/index.html` } : { label: 'Showcase: what you can build', href: `${base}showcase/index.html` }, { label: 'Register of government websites', href: `${base}register.html` }] },
+    { label: 'Components and patterns', href: `${base}components/index.html`, links: [...GROUPS.map((g) => ({ label: g, href: `${base}components/index.html#${slugify(g)}` })), { label: 'Patterns', href: `${base}patterns/index.html` }] },
+    { label: 'Foundations', href: `${base}foundations.html`, links: [{ label: 'Foundations', href: `${base}foundations.html` }, { label: 'Themes', href: `${base}themes.html` }, { label: 'Icons', href: `${base}icons.html` }] },
+    { label: 'Standards', href: `${base}standards.html`, links: [{ label: 'Government Digital Presence Framework', href: `${base}framework.html` }, { label: 'Service Standard', href: `${base}service-standard.html` }, { label: 'Social media and digital presence', href: `${base}digital-presence.html` }, { label: 'Maturity model', href: `${base}maturity-model.html` }, { label: 'Buying a website or service', href: `${base}buying.html` }, { label: 'Accessibility conformance', href: `${base}conformance.html` }, { label: 'Testing with people', href: `${base}research-plan.html` }] },
     { label: 'About GGDS', href: `${base}changelog.html`, links: [{ label: 'What\u2019s new', href: `${base}changelog.html` }, { label: 'Contribute', href: `${base}contribute.html` }, { label: 'Versions and support', href: `${base}versions.html` }, { label: 'Fast pages', href: `${base}performance.html` }, { label: 'Accessibility statement', href: `${base}accessibility.html` }, { label: 'Search', href: `${base}search.html` }] },
-    { label: 'Standard', href: `${base}service-standard.html`, links: [{ label: 'Service Standard', href: `${base}service-standard.html` }, { label: 'Government Digital Presence Framework', href: `${base}framework.html` }, { label: 'Social media and digital presence', href: `${base}digital-presence.html` }, { label: 'Maturity model', href: `${base}maturity-model.html` }, { label: 'Buying a website or service', href: `${base}buying.html` }, { label: 'Accessibility conformance', href: `${base}conformance.html` }, { label: 'Testing with people', href: `${base}research-plan.html` }] },
   ],
   bar: [['Code licence: Apache-2.0', `${base}index.html#licence`]],
 })}`;
@@ -877,7 +877,7 @@ ${sections}
 ${pager({ label: 'Foundations', href: 'foundations.html' }, { label: 'Themes', href: 'themes.html' })}` }));
 }
 
-writeFileSync(join(site, 'themes.html'), shell({ title: 'Themes', depth: 0, current: 'Themes', toc: true, extraCss: ['assets/themes/themes.css'], scripts: ['assets/theme-builder.js'], feedback: { title: 'Themes: ' }, body: `
+writeFileSync(join(site, 'themes.html'), shell({ title: 'Themes', depth: 0, current: 'Foundations', toc: true, extraCss: ['assets/themes/themes.css'], scripts: ['assets/theme-builder.js'], feedback: { title: 'Themes: ' }, body: `
 <h1>Themes</h1>
 <p class="ggds-lead ggds-measure">A theme gives a website its institution's colour. Everything else stays the same on every government website.</p>
 <div class="ggds-prose">
@@ -948,15 +948,18 @@ institutionTokens('#006e35');        // design tokens (W3C format)`)}
 ${pager({ label: 'Foundations', href: 'foundations.html' }, { label: 'Components', href: 'components/index.html' })}` }));
 
 // GGDS for WordPress (docs/wordpress.mjs): the theme for a new website, GGDS Switch for an existing one.
-writeFileSync(join(site, 'wordpress.html'), shell({ title: 'GGDS for WordPress', depth: 0, current: 'WordPress', toc: true, feedback: { source: 'docs/wordpress.mjs' },
+writeFileSync(join(site, 'wordpress.html'), shell({ title: 'GGDS for WordPress', depth: 0, current: 'Make a website', toc: true, feedback: { source: 'docs/wordpress.mjs' },
   body: wordpressBody({ version, repo, icon, cardIcon, withIcon, code: (label, text) => `<pre class="docs-code" tabindex="0" aria-label="${esc(label)}"><code>${esc(text)}</code></pre>` }) }));
 
-writeFileSync(join(site, 'register.html'), shell({ title: 'Register of government websites', depth: 0, body: `
+writeFileSync(join(site, 'register.html'), shell({ title: 'Register of government websites', depth: 0, current: 'Make a website', body: `
 <h1>Register of official government websites</h1>
 <div class="ggds-prose">
 <p>The <a href="components/banner.html">government website banner</a> asks people to check a website's address against an official list of government websites.</p>
 <p><strong>That list does not exist yet.</strong> Until it does, link the banner to the most official list your institution has, such as your ministry's list of its agencies.</p>
 </div>` }));
+
+// The pages of the Standards section (docs/pages/<slug>.html), which mark Standards in the menu.
+const STANDARDS = ['framework', 'service-standard', 'digital-presence', 'maturity-model', 'buying', 'research-plan'];
 
 // About pages: docs/pages/<slug>.html (a meta comment with title and lead, then the body) → site/<slug>.html.
 // ${version} and ${repo} in the body are replaced.
@@ -965,7 +968,7 @@ for (const f of readdirSync(join(root, 'docs', 'pages')).filter((f) => f.endsWit
   const g = meta(readFileSync(join(root, 'docs', 'pages', f), 'utf8'));
   // {{FRAMEWORK_TABLE}}: the clause tables of the Government Digital Presence Framework (docs/framework.mjs).
   const body = forExamples(g.body).replace('{{FRAMEWORK_TABLE}}', () => frameworkTables(esc)).replaceAll('${version}', version).replaceAll('${repo}', repo);
-  writeFileSync(join(site, f), shell({ title: g.data.title, depth: 0, feedback: { source: `docs/pages/${f}` }, body: `
+  writeFileSync(join(site, f), shell({ title: g.data.title, depth: 0, current: STANDARDS.includes(slug) ? 'Standards' : '', feedback: { source: `docs/pages/${f}` }, body: `
 <h1>${esc(g.data.title)}</h1>
 ${g.data.lead ? `<p class="ggds-lead ggds-measure">${esc(g.data.lead)}</p>\n` : ''}${withContents(`<div class="ggds-prose">\n${body}\n</div>`)}` }));
 }
@@ -979,7 +982,7 @@ ${g.data.lead ? `<p class="ggds-lead ggds-measure">${esc(g.data.lead)}</p>\n` : 
     return `<tr><th scope="row"><a href="components/${c.slug}.html#accessibility-tests">${esc(c.name)}</a></th><td><strong class="ggds-tag ${tag}">${esc(c.status)}</strong></td><td class="ggds-table__numeric">${AUTOMATED.length + c.ref.tests.length}</td><td class="ggds-table__numeric">${done} of ${MANUAL.length}</td></tr>`;
   }).join('\n');
   const tested = components.filter((c) => MANUAL.every(([key]) => c.ref.manual?.[key])).length;
-  writeFileSync(join(site, 'conformance.html'), shell({ title: 'Accessibility conformance', depth: 0, toc: true, body: `
+  writeFileSync(join(site, 'conformance.html'), shell({ title: 'Accessibility conformance', depth: 0, current: 'Standards', toc: true, body: `
 <h1>Accessibility conformance</h1>
 <p class="ggds-lead ggds-measure">What has been tested for every GGDS component: automatically on every change, and by people. GGDS aims for WCAG 2.2 level AA.</p>
 <div class="ggds-notice ggds-notice--warning"><p class="ggds-notice__title"><span class="ggds-visually-hidden">Warning:</span> GGDS does not yet claim conformance</p>
@@ -1000,7 +1003,7 @@ ${g.data.lead ? `<p class="ggds-lead ggds-measure">${esc(g.data.lead)}</p>\n` : 
 // Example sites: example homepages in each institution's theme, built with GGDS, from docs/example-sites.json
 if (EXAMPLES) {
   const index = writeAgencyPages({ siteDir: site, agencies, platformDirectory: dir, shell });
-  writeFileSync(join(site, 'agencies', 'index.html'), shell({ title: index.title, depth: 1, body: `${index.body}\n${pager({ label: 'Patterns', href: '../patterns/index.html' }, null)}`, extraCss: index.extraCss, current: 'Example sites', noindex: true }));
+  writeFileSync(join(site, 'agencies', 'index.html'), shell({ title: index.title, depth: 1, body: `${index.body}\n${pager({ label: 'Patterns', href: '../patterns/index.html' }, null)}`, extraCss: index.extraCss, current: 'Make a website', noindex: true }));
   console.log(`docs: ${components.length} components, ${components.reduce((n, c) => n + c.examples.length, 0)} examples, ${themes.length} themes, ${agencies.length} example sites → ${site}`);
 } else {
   console.log(agencies.length
@@ -1372,7 +1375,7 @@ ${pager(null, { label: 'Get started as a developer', href: 'get-started/develope
     const ggdsFiles = [...walkFiles(join(starterDir, 'ggds')), join(starterDir, 'LICENSE'), join(starterDir, 'LICENSE.md')].map((f) => relative(starterDir, f).split('\\').join('/'));
     writeFileSync(join(dir, 'files.json'), `${JSON.stringify({ base: '../../starter/', files: ggdsFiles })}\n`);
     writeFileSync(join(site, 'ggds-site.schema.json'), `${JSON.stringify(SITE_SCHEMA, null, 2)}\n`);
-    writeFileSync(join(site, 'builder.html'), shell({ title: 'Make your website', depth: 0, current: 'Get started', extraCss: ['assets/builder/builder.css'], scripts: ['assets/builder/builder.js'], feedback: { source: 'docs/builder.mjs' },
+    writeFileSync(join(site, 'builder.html'), shell({ title: 'Make your website', depth: 0, current: 'Make a website', extraCss: ['assets/builder/builder.css'], scripts: ['assets/builder/builder.js'], feedback: { source: 'docs/builder.mjs' },
       body: builderBody({ themes, defaultTheme: DEFAULT_THEME, starterZip, version }).replace('<div class="wb" data-wb hidden>', `<div class="wb" data-wb data-version="${esc(version)}" data-files="assets/builder/files.json" hidden>`) }));
   }
   const starterKb = Math.round(readFileSync(join(site, 'downloads', starterZip)).length / 1024);
@@ -1450,7 +1453,7 @@ ${shots.length ? `<ul class="docs-shots docs-shots--small">${shots.map(({ file, 
     const byName = Object.fromEntries(components.map((c) => [c.slug, c]));
     // Each example's code on its own page, so the showcase page stays light.
     for (const sc of SHOWCASES) {
-      writeFileSync(join(dir, `code-${sc.slug}.html`), shell({ title: `The HTML of ${sc.name.toLowerCase()}`, depth: 1, current: '', noindex: false,
+      writeFileSync(join(dir, `code-${sc.slug}.html`), shell({ title: `The HTML of ${sc.name.toLowerCase()}`, depth: 1, current: 'Make a website', noindex: false,
         crumbs: [{ label: 'Showcase', href: 'index.html' }], body: `
 <h1>The HTML of “${esc(sc.title)}”</h1>
 <p class="ggds-lead ggds-measure">What goes inside <code>&lt;main&gt;</code> on each page of ${esc(sc.name.toLowerCase())}. The skip link, banner, header and footer around it are on the <a href="../components/page.html">page template</a>. Switch any block to JSX for React.</p>
@@ -1459,7 +1462,7 @@ ${sc.pages.map((pg) => `<h2 id="${pg.file.replace('.html', '')}">${esc(pg.title)
 <pre class="docs-code" tabindex="0" aria-label="HTML of ${esc(pg.title)}"><code>${esc(`${pg.band ?? ''}${pg.body}`.trim())}</code></pre>`).join('\n')}
 ${pager({ label: 'All showcases', href: 'index.html' }, null)}` }));
     }
-    writeFileSync(join(dir, 'index.html'), shell({ title: 'Showcase: what you can build', depth: 1, current: '', crumbs: [], extraCss: ['../assets/showcase-tiles.css'], body: `
+    writeFileSync(join(dir, 'index.html'), shell({ title: 'Showcase: what you can build', depth: 1, current: 'Make a website', crumbs: [], extraCss: ['../assets/showcase-tiles.css'], body: `
 <h1>What you can build with GGDS</h1>
 <p class="ggds-lead ggds-measure">${SHOWCASES.length} kinds of government product, starting with the ${common.length} that institutions build most often, each made from GGDS components and tokens. Open one, resize the window, use it with a keyboard or a screen reader: it is a real page.</p>
 <p class="ggds-measure">Each has its own colour, and works in every institution’s theme: choose MoCDTI or any of its agencies at the top of the page. The same template, in the same place, in your institution’s colour. See all the colours on <a href="../themes.html">Themes</a>.</p>
@@ -1484,6 +1487,32 @@ ${list.map((sc) => `<section class="docs-scx" aria-labelledby="sc-${sc.slug}">
 </section>`).join('\n')}`).join('\n')}
 </ul>` }));
   }
+  // The two section pages the menu added: Standards (the framework first) and Make a website. Cards, as on the
+  // homepage, each with what it is for in a sentence.
+  const hubCards = (list) => `<ul class="ggds-card-grid">${list.map(([t, h, ic, b]) => `
+  <li class="ggds-card ggds-card--icon">${cardIcon(ic)}<h2 class="ggds-card__title"><a class="ggds-card__link" href="${h}">${t}</a></h2><p class="ggds-card__body">${b}</p></li>`).join('')}
+</ul>`;
+  writeFileSync(join(site, 'standards.html'), shell({ title: 'Standards', depth: 0, current: 'Standards', body: `
+<h1>Standards</h1>
+<p class="ggds-lead ggds-measure">What a government website and service must do, and how GGDS helps you do it: the Office of the President’s framework, the Service Standard, and how to buy, run and test what you build.</p>
+${frameworkHome(icon).replace('docs-home-section docs-starter', 'docs-starter docs-standards__lead').replace('<h2 id="framework-h">Ready for the framework’s first progress return</h2>', '<h2 id="framework-h"><a href="framework.html">Government Digital Presence Framework</a></h2>').replace(/(<p class="docs-starter__kicker">.*?<\/svg>) The Government Digital Presence Framework/, '$1 Start here')}
+${hubCards([
+    ['Service Standard', 'service-standard.html', 'success', 'What every GGDS service must meet before it goes online, and how to show it does.'],
+    ['Social media and digital presence', 'digital-presence.html', 'megaphone', 'Official accounts: who runs them, verification, two-step sign-in, a crisis and the personal-account disclaimer.'],
+    ['Maturity model', 'maturity-model.html', 'trending-up', 'The framework’s five levels, from Foundational to Optimised, and what GGDS gives at each.'],
+    ['Buying a website or service', 'buying.html', 'briefcase', 'What to ask a supplier for, so what you buy meets the framework and you own it.'],
+    ['Accessibility conformance', 'conformance.html', 'accessibility', 'What has been tested for every component, automatically and by people.'],
+    ['Testing with people', 'research-plan.html', 'users', 'How GGDS is tested with disabled people, and how to test your own service.'],
+  ])}` }));
+  writeFileSync(join(site, 'make-a-website.html'), shell({ title: 'Make a website', depth: 0, current: 'Make a website', body: `
+<h1>Make a website</h1>
+<p class="ggds-lead ggds-measure">Make a new government website in minutes, switch the WordPress website you have, start from one of the examples, or build your own with the code.</p>
+${starterSection('')}
+${hubCards([
+    ['Switch your WordPress website', 'wordpress.html', 'refresh', 'GGDS Switch turns the WordPress website you have into a GGDS website, with a security check, and undo.'],
+    [EXAMPLES ? 'Example sites' : 'See what you can build', EXAMPLES ? 'agencies/index.html' : 'showcase/index.html', 'monitor', 'Services, payments, tracking, bookings, registers, accounts and staff tools, made with GGDS, in every institution’s theme.'],
+    ['Build it with code', 'get-started/developers.html', 'code', 'HTML, React, Next.js, Astro, Django and more: install GGDS and use its components in your own website.'],
+  ])}` }));
   writeFileSync(join(site, 'index.html'), shell({ title: 'Home', depth: 0, lead: `${homeHero}${wovenLead()}`, extraCss: ['assets/showcase-tiles.css', 'assets/home.css', 'assets/woven.css'], scripts: ['assets/home.js'], body: `${woven({ themes, themeSection: themeSection(themes), icon, counts: wovenCounts })}
 ${frameworkHome(icon)}
 ${wordpressHome({ version, repo, icon })}
