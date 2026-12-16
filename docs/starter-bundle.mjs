@@ -10,7 +10,8 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 // [file in the folder, source, [import as written, import in the folder]]
 // Every file is .js in the folder: web servers that do not know .mjs send it with a type browsers refuse to run.
 const MODULES = [
-  ['starter.js', 'docs/starter.mjs', [['./parts.mjs', './parts.js'], ['../packages/tokens/institution.mjs', './institution.js'], ['./starter-hosting.mjs', './starter-hosting.js'], ['./starter-site.mjs', './starter-site.js'], ['./starter-stacks.mjs', './starter-stacks.js'], ['./starter-wordpress.mjs', './starter-wordpress.js'], ['./starter-kinds.mjs', './starter-kinds.js']]],
+  ['starter.js', 'docs/starter.mjs', [['./parts.mjs', './parts.js'], ['../packages/tokens/institution.mjs', './institution.js'], ['./starter-hosting.mjs', './starter-hosting.js'], ['./starter-site.mjs', './starter-site.js'], ['./starter-stacks.mjs', './starter-stacks.js'], ['./starter-wordpress.mjs', './starter-wordpress.js'], ['./starter-kinds.mjs', './starter-kinds.js'], ['./starter-governance.mjs', './starter-governance.js']]],
+  ['starter-governance.js', 'docs/starter-governance.mjs', []],
   ['starter-wordpress.js', 'docs/starter-wordpress.mjs', [['./parts.mjs', './parts.js'], ['./starter-site.mjs', './starter-site.js']]],
   ['starter-stacks.js', 'docs/starter-stacks.mjs', [['./parts.mjs', './parts.js'], ['./jsx.mjs', './jsx.js']]],
   ['jsx.js', 'docs/jsx.mjs', []],

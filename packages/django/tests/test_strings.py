@@ -54,7 +54,7 @@ class EnglishTests(SimpleTestCase):
 
     def test_the_languages_are_listed_and_marked_unchecked_until_a_speaker_checks_them(self):
         codes = [lang["code"] for lang in LANGUAGES]
-        self.assertEqual(codes, ["en", "tw", "ee", "gaa", "ha", "dag"])
+        self.assertEqual(codes, ["en", "tw", "ee", "gaa", "ha", "dag", "fr"])
         self.assertTrue(all(not lang["checked"] for lang in LANGUAGES if lang["code"] != "en"))
         self.assertTrue(all(isinstance(v, str) and v for v in STRINGS.values()))
 

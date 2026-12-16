@@ -22,6 +22,15 @@
         </ul>
       </nav>
       {% endfor %}
+      {% if social %}
+      <nav class="ggds-footer__section ggds-footer__social" aria-label="{% ggds_text "footer.followUs" %}">
+        <p class="ggds-footer__heading">{% ggds_text "footer.followUs" %}</p>
+        <ul class="ggds-footer__list">
+          {% for l in social %}<li><a href="{{ l.href }}" rel="me">{{ l.label }}</a></li>
+          {% endfor %}
+        </ul>
+      </nav>
+      {% endif %}
     </div>
   </div>
   <div class="ggds-footer__bottom">

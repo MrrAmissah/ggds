@@ -47,6 +47,10 @@
       "A section's most-used pages (up to five)."
     ],
     [
+      ".ggds-footer__social",
+      "With .ggds-footer__section: the institution's verified official social media accounts, after the other sections. Its heading is not a link; each account link has rel=\"me\"."
+    ],
+    [
       ".ggds-footer__bottom",
       "The bottom bar: copyright and the required links."
     ],

@@ -65,6 +65,7 @@ function frameFor(model, assetBase) {
       contact: { ...frame.footer.contact, moreHref: u(frame.footer.contact.moreHref) },
       sections: frame.footer.sections.map((s) => ({ label: s.label, href: u(s.href), links: s.links.map(link) })),
       bar: frame.footer.bar.map(([label, href]) => ({ label, href: u(href) })),
+      ...(frame.footer.social.length ? { social: frame.footer.social } : {}),
     },
     tabs: frame.tabs({}).map((t) => ({ label: t.label, href: u(t.href), icon: t.icon })),
   };
@@ -440,6 +441,7 @@ function djangoFiles(model, { version }) {
     contact_url: site.footer.contact.moreHref,
     sections: site.footer.sections,
     links: site.footer.bar,
+    social: site.footer.social ?? [],
     tabs: site.tabs,
   };
   files['requirements.txt'] = `Django>=6.0,<7\nggds-django==${version}\n`;

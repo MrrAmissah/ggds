@@ -4,6 +4,9 @@
 // are written as good examples for that kind of institution, in plain words. Everything here is plain text (the
 // starter escapes it): no HTML. Runs in the browser and in Node, so no imports.
 //
+// leaders: the roles that lead the institution, with what each does (the institution adds the names); structure: its
+// organisational chart, each part with what it does and the part it reports to (empty for the top).
+//
 // A service: title, summary (one line, on its card), group (its heading on the Services page), task (on the
 // homepage as a common task), online (it has the online application: start page, form, check your answers,
 // confirmation; one service at most), and the words of its page: who, need (lists, one item a line), time, cost,
@@ -54,6 +57,19 @@ export const KINDS = [
     jobs: [['Licensing officer', 'Accra', 'Grade 4 · Full time', '20 November'], ['Consumer advisor', 'Kumasi', 'Grade 3 · Full time', '4 December']],
     about: { what: ['We license internet, broadcasting and courier services.', 'We set the rules they must follow, and check they do.', 'We help people whose provider has not solved a problem.'],
       who: 'A board of 7 members leads us. A director-general runs us day to day.', funded: 'By licence fees. We publish what we spend in our annual report.' },
+    leaders: [
+      { role: 'Chair of the board', bio: 'Leads the board of 7 members, which sets our direction and holds us to account.' },
+      { role: 'Director-General', bio: 'Runs the authority day to day, and answers to the board.' },
+      { role: 'Deputy Director-General, Operations', bio: 'Leads licensing, monitoring and consumer protection.' },
+    ],
+    structure: [
+      { name: 'Board', does: 'Sets our direction and holds us to account', reports: '' },
+      { name: 'Director-General', does: 'Runs the authority day to day', reports: 'Board' },
+      { name: 'Licensing', does: 'Applications, renewals and the register of licences', reports: 'Director-General' },
+      { name: 'Monitoring and compliance', does: 'Checks that providers follow the rules', reports: 'Director-General' },
+      { name: 'Consumer protection', does: 'Complaints, and help for the public', reports: 'Director-General' },
+      { name: 'Finance and administration', does: 'Money, staff, procurement and offices', reports: 'Director-General' },
+    ],
     privacy: 'your name, Ghana Card number and phone number when you apply for a licence',
   },
   {
@@ -105,6 +121,19 @@ export const KINDS = [
     jobs: [['Policy analyst', 'Accra', 'Grade 5 · Full time', '20 November'], ['Communications officer', 'Accra', 'Grade 4 · Full time', '4 December']],
     about: { what: ['We set the government’s policy for our sector.', 'We oversee the agencies that deliver its services.', 'We report to Parliament and to the public on how it is going.'],
       who: 'The minister leads the ministry, with a deputy minister. The chief director runs it day to day.', funded: 'By the national budget, approved by Parliament. We publish what we spend in our annual report.' },
+    leaders: [
+      { role: 'Minister', bio: 'Leads the ministry and its policy, and answers to Parliament.' },
+      { role: 'Deputy Minister', bio: 'Supports the minister, and leads on the work the minister gives.' },
+      { role: 'Chief Director', bio: 'Runs the ministry day to day, and oversees its directorates and agencies.' },
+    ],
+    structure: [
+      { name: 'Minister', does: 'Leads the ministry and its policy', reports: '' },
+      { name: 'Chief Director', does: 'Runs the ministry day to day', reports: 'Minister' },
+      { name: 'Policy Planning, Monitoring and Evaluation', does: 'Plans policy and checks how it is going', reports: 'Chief Director' },
+      { name: 'Research, Statistics and Information Management', does: 'Research, statistics, the website and Right to Information', reports: 'Chief Director' },
+      { name: 'Human Resource Management', does: 'Staff, training and performance', reports: 'Chief Director' },
+      { name: 'Finance and Administration', does: 'The budget, procurement and offices', reports: 'Chief Director' },
+    ],
     privacy: 'your name and contact details when you ask for information or make a complaint',
   },
   {
@@ -161,6 +190,20 @@ export const KINDS = [
     jobs: [['Revenue officer', 'In the district', 'Grade 3 · Full time', '20 November'], ['Works supervisor', 'In the district', 'Grade 4 · Full time', '4 December']],
     about: { what: ['We plan and look after the district: roads, drains, markets, sanitation and public buildings.', 'We give building and business permits, and collect rates and fees.', 'We bring government services closer to the people of the district.'],
       who: 'The district chief executive leads the assembly, with the presiding member and the elected and appointed assembly members. The coordinating director runs it day to day.', funded: 'By the District Assemblies Common Fund, and by the rates and fees we collect. We publish what we spend in our reports.' },
+    leaders: [
+      { role: 'District Chief Executive', bio: 'Leads the assembly and its executive committee.' },
+      { role: 'Presiding Member', bio: 'Chairs the meetings of the general assembly.' },
+      { role: 'District Coordinating Director', bio: 'Runs the assembly day to day, and leads its departments.' },
+    ],
+    structure: [
+      { name: 'General Assembly', does: 'The elected and appointed members, who make the assembly’s decisions', reports: '' },
+      { name: 'Executive Committee', does: 'Carries out the general assembly’s decisions', reports: 'General Assembly' },
+      { name: 'District Coordinating Director', does: 'Runs the assembly day to day', reports: 'Executive Committee' },
+      { name: 'Works', does: 'Roads, drains and public buildings', reports: 'District Coordinating Director' },
+      { name: 'Physical Planning', does: 'Building permits and the district plan', reports: 'District Coordinating Director' },
+      { name: 'Finance', does: 'Rates, fees and the budget', reports: 'District Coordinating Director' },
+      { name: 'Environmental Health', does: 'Sanitation, markets and food safety', reports: 'District Coordinating Director' },
+    ],
     privacy: 'your name, phone number and your property or business details when you apply or pay',
   },
   {
@@ -211,6 +254,19 @@ export const KINDS = [
     jobs: [['Staff nurse', 'Children’s ward', 'Full time', '20 November'], ['Laboratory scientist', 'Laboratory', 'Full time', '4 December']],
     about: { what: ['We care for people from across the region, day and night.', 'We run outpatient clinics, wards, an emergency unit, a laboratory and a pharmacy.', 'We train nurses, doctors and other health workers.'],
       who: 'The medical director leads the hospital, with the hospital board. The heads of each department run their departments.', funded: 'By the National Health Insurance Scheme, the national budget and the fees we charge. We publish what we spend in our annual report.' },
+    leaders: [
+      { role: 'Chair of the hospital board', bio: 'Leads the board, which sets the hospital’s direction and holds it to account.' },
+      { role: 'Medical Director', bio: 'Leads the hospital and its clinical care.' },
+      { role: 'Director of Nursing Services', bio: 'Leads the nurses and midwives on every ward.' },
+    ],
+    structure: [
+      { name: 'Hospital board', does: 'Sets the hospital’s direction and holds it to account', reports: '' },
+      { name: 'Medical Director', does: 'Leads the hospital', reports: 'Hospital board' },
+      { name: 'Clinical services', does: 'Outpatient clinics, wards and the emergency unit', reports: 'Medical Director' },
+      { name: 'Nursing services', does: 'Nurses and midwives on every ward', reports: 'Medical Director' },
+      { name: 'Pharmacy and laboratory', does: 'Medicines and tests', reports: 'Medical Director' },
+      { name: 'Administration and finance', does: 'Records, fees, staff and supplies', reports: 'Medical Director' },
+    ],
     privacy: 'your name, Ghana Card or NHIS number, phone number and health information when you book an appointment',
   },
   {
@@ -262,6 +318,19 @@ export const KINDS = [
     jobs: [['Lecturer in mathematics', 'Main campus', 'Full time', '20 November'], ['Assistant registrar', 'Registry', 'Full time', '4 December']],
     about: { what: ['We teach students from across Ghana and beyond.', 'We carry out research that helps the country.', 'We work with businesses and communities near our campuses.'],
       who: 'The council governs us. The head of the institution leads it, with the registrar and the heads of each faculty and department.', funded: 'By the national budget, students’ fees, and research grants. We publish what we spend in our annual report.' },
+    leaders: [
+      { role: 'Chair of the council', bio: 'Leads the council, which governs the institution.' },
+      { role: 'Head of the institution', bio: 'Leads teaching, research and the running of the institution.' },
+      { role: 'Registrar', bio: 'Runs admissions, records, examinations and the council’s business.' },
+    ],
+    structure: [
+      { name: 'Council', does: 'Governs the institution', reports: '' },
+      { name: 'Head of the institution', does: 'Leads teaching, research and administration', reports: 'Council' },
+      { name: 'Registry', does: 'Admissions, student records and examinations', reports: 'Head of the institution' },
+      { name: 'Faculties and departments', does: 'Teaching and research', reports: 'Head of the institution' },
+      { name: 'Finance', does: 'Fees, the budget and procurement', reports: 'Head of the institution' },
+      { name: 'Library and student services', does: 'Books, study spaces, welfare and counselling', reports: 'Head of the institution' },
+    ],
     privacy: 'your name, Ghana Card number, results and contact details when you apply for admission',
   },
 ];

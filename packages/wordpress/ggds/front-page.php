@@ -1,7 +1,7 @@
 <?php
 /**
  * The homepage: the hero (purpose, question, search, common tasks), the main sections as cards, then the
- * homepage's own content if a static page is set.
+ * homepage's own content and when it was last reviewed, if a static page is set.
  *
  * @package GGDS
  */
@@ -31,6 +31,7 @@ if ( 'page' === get_option( 'show_on_front' ) ) :
 			<div class="ggds-prose"><?php the_content(); ?></div>
 			<?php
 		endif;
+		get_template_part( 'parts/updated' );
 	endwhile;
 endif;
 ?>

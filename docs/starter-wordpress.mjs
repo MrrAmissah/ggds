@@ -78,13 +78,30 @@ ${raw.publications.map((d) => `<tr><th scope="row">${esc(d.title)}</th><td>${esc
 <h2>Jobs</h2>
 ${raw.jobs.length ? list(raw.jobs.map((j) => `${j.title}: ${[j.place, j.terms].filter(Boolean).join(', ')}. Closes ${j.closes}.`)) : '<p>There are no jobs open now.</p>'}
 <h2>Tenders</h2>
-<p>We publish every tender under the public procurement law. There are no tenders open now.</p>`, { parent: about.id, order: 2 }) : null;
+<p>Open tenders, contract awards and our procurement plan are on <a href="/procurement/">Procurement</a>.</p>`, { parent: about.id, order: 2 }) : null;
   const contact = page('contact.html', 'Contact us', `<h2>Phone and email</h2>
 <p>Phone: ${esc(raw.phone)}, ${esc(raw.hours)}</p>
 <p>Email: <a href="mailto:${esc(raw.email)}">${esc(raw.email)}</a>. We reply within 5 working days.</p>
 <h2>Offices</h2>
 ${raw.offices.map((o) => `<h3>${esc(o.name)}</h3>\n<p>${o.lines.map(esc).join('<br>')}</p>`).join('\n')}
 <p>Open ${esc(raw.hours)}. Closed on public holidays.</p>`, { parent: about.id, order: 1 });
+  // The pages Volume I asks every government website for (Volume III B2.2), from the starter's own words: without the
+  // breadcrumbs, title and lead, which the theme shows from the page's own.
+  const fromStarter = (file, o = {}) => {
+    const sp = model.pages.find((x) => x.file === file);
+    if (!sp) return null;
+    const inner = sp.body.replace(/^<div class="ggds-main ggds-container">/, '').replace(/<\/div>\s*$/, '');
+    const lead = /<p class="ggds-lead[^"]*">([\s\S]*?)<\/p>/.exec(inner)?.[1] ?? '';
+    const body = inner.replace(/<nav class="ggds-breadcrumbs"[\s\S]*?<\/nav>/, '').replace(/<h1>[\s\S]*?<\/h1>/, '').replace(/<p class="ggds-lead[^"]*">[\s\S]*?<\/p>/, '')
+      .replace(/href="index\.html"/g, 'href="/"').replace(/href="([a-z0-9-]+)\.html(#[\w-]+)?"/g, 'href="/$1/$2"').replace(/<a href="assets\/[^"]*" download>([\s\S]*?)<\/a>/g, '$1').trim(); // documents are added in WordPress, not imported
+    return page(file, sp.title, body, { excerpt: lead.replace(/<[^>]+>/g, ''), ...o });
+  };
+  const leadership = fromStarter('leadership.html', { parent: about.id, order: 3 });
+  const charter = fromStarter('service-charter.html', { parent: about.id, order: 4 });
+  const rti = fromStarter('rti.html', { parent: about.id, order: 5 });
+  const procurement = fromStarter('procurement.html', { parent: about.id, order: 6 });
+  const laws = fromStarter('laws.html', { parent: about.id, order: 7 });
+  const archive = fromStarter('archive.html');
   const legalPages = [['accessibility.html', 'Accessibility statement'], ['privacy.html', 'Privacy'], ['disclaimer.html', 'Disclaimer']]
     .map(([file, title]) => { const l = legal(file); return page(file, title, l.body, { excerpt: l.lead.replace(/<[^>]+>/g, '') }); });
 
@@ -109,8 +126,8 @@ ${raw.offices.map((o) => `<h3>${esc(o.name)}</h3>\n<p>${o.lines.map(esc).join('<
   menu('Common tasks', [...c.services.map((x, i) => (x.raw.task ? item(servicePages[i]) : null)).filter(Boolean).slice(0, 5), item(contact)]);
   menu('Footer sections', [
     item(servicesPage, { children: [...servicePages.slice(0, 4), fees].filter(Boolean) }),
-    docs || news ? item(docs ?? news, { title: 'Information', children: [docs && news, jobs].filter(Boolean) }) : null,
-    item(about, { title: 'About & contact', children: [contact] }),
+    item(docs ?? laws, { title: 'Information', children: [docs && laws, rti, procurement, news, archive].filter(Boolean).slice(0, 5) }),
+    item(about, { title: 'About & contact', children: [leadership, charter, jobs, contact].filter(Boolean) }),
   ]);
   menu('Footer links', legalPages.map((p) => item(p)).concat(item(contact)));
 

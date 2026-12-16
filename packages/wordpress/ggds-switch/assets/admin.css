@@ -1,4 +1,4 @@
-/* GGDS > Switch to GGDS and GGDS > Tidy up content. WordPress's admin styles do the rest. */
+/* GGDS > Switch to GGDS, GGDS > Tidy up content and GGDS > Security. WordPress's admin styles do the rest. */
 .ggds-tidy__lead { font-size: 15px; max-width: 46em; }
 .ggds-tidy__summary { font-size: 14px; }
 .ggds-tidy__table, .ggds-tidy__recent { margin-top: 8px; }
@@ -37,3 +37,21 @@
 .ggds-switch__import h2 { margin-top: 12px; }
 /* The button says what it will do, which can be long: it wraps rather than run off a phone's screen. */
 .ggds-tidy__apply .button { white-space: normal; height: auto; max-width: 100%; line-height: 1.4; padding-top: 6px; padding-bottom: 6px; text-align: left; }
+/* GGDS > Security: each result in words, on a tint, never colour alone. */
+.ggds-security__table { margin-top: 8px; }
+.ggds-security__table th[scope="row"], .ggds-security__table td { vertical-align: top; }
+.ggds-security__result { width: 90px; }
+.ggds-security__clause { width: 110px; }
+.ggds-security__status { display: inline-block; padding: 2px 8px; border: 1px solid; border-radius: 2px; font-weight: 600; color: #1d2327; }
+.ggds-security__status--fail { background: #fcf0f1; border-color: #d63638; }
+.ggds-security__status--warn { background: #fcf9e8; border-color: #dba617; }
+.ggds-security__status--pass { background: #edfaef; border-color: #00a32a; font-weight: 400; }
+.ggds-security__list { margin-top: 6px; }
+.ggds-security__list li { overflow-wrap: anywhere; }
+@media (max-width: 782px) {
+  .ggds-security__table, .ggds-security__table tbody { display: block; width: 100%; }
+  .ggds-security__table thead { display: none; }
+  .ggds-security__table tr, .ggds-security__table th[scope="row"], .ggds-security__table td { display: block; width: auto; }
+  .ggds-security__table td { padding-top: 0; }
+  .ggds-security__clause::before { content: "Volume III: "; }
+}

@@ -193,16 +193,17 @@ def ggds_pagination(context, page_obj, label: str = "", param: str = "page"):
 @register.inclusion_tag("ggds/components/footer.html")
 def ggds_footer(name: str, purpose: str = "", address: str = "", email: str = "", phone: str = "",
                 contact_url: str = "", sections=None, links=None, logo_url: str = "", logo_alt: str = "",
-                initials: str = "", year: int | None = None):
+                initials: str = "", year: int | None = None, social=None):
     """The footer. sections: each {"label", "href", "links": [...]} (up to five links shown). links: the
-    bottom bar after the copyright line; include at least Accessibility, Privacy and Disclaimer."""
+    bottom bar after the copyright line; include at least Accessibility, Privacy and Disclaimer. social: the
+    institution's verified official social media accounts, each {"label", "href"} (Volume III D1.4)."""
     secs = []
     for s in _links(sections):
         s["links"] = _links(s.get("links"))[:5]
         secs.append(s)
     return {"name": name, "purpose": purpose, "address": address, "email": email, "phone": phone,
             "contact_url": contact_url, "has_contact": bool(address or email or phone), "sections": secs,
-            "links": _links(links), "logo_url": logo_url, "logo_alt": logo_alt,
+            "links": _links(links), "social": _links(social), "logo_url": logo_url, "logo_alt": logo_alt,
             "initials": initials or (_initials(name) if not logo_url else ""), "year": year or date.today().year}
 
 

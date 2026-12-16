@@ -83,9 +83,10 @@ export function hero({ hub = false, purpose, title, lede, search, tasksLabel = '
 
 /**
  * contact: { address, email, phone, moreHref }; sections: [{ label, href, links: [{ label, href }] }];
- * bar: [[label, href]] after the copyright line.
+ * bar: [[label, href]] after the copyright line. social: [{ label, href }], the institution's verified official
+ * accounts (Volume III D1.4), as a "Follow us" section after the others.
  */
-export function footer({ name, logo = '', purpose, contact, sections = [], bar = [], year = 2026 }) {
+export function footer({ name, logo = '', purpose, contact, sections = [], bar = [], social = [], socialLabel = 'Follow us', year = 2026 }) {
   const contactHtml = contact ? `
       <address class="ggds-footer__contact">
         ${contact.address ? `<span>${esc(contact.address)}</span>` : ''}
@@ -99,7 +100,13 @@ export function footer({ name, logo = '', purpose, contact, sections = [], bar =
         <ul class="ggds-footer__list">
           ${s.links.slice(0, 5).map((l) => `<li><a href="${esc(l.href)}">${esc(l.label)}</a></li>`).join('\n          ')}
         </ul>
-      </nav>`).join('');
+      </nav>`).join('') + (social.length ? `
+      <nav class="ggds-footer__section ggds-footer__social" aria-label="${esc(socialLabel)}">
+        <p class="ggds-footer__heading">${esc(socialLabel)}</p>
+        <ul class="ggds-footer__list">
+          ${social.map((l) => `<li><a href="${esc(l.href)}" rel="me">${esc(l.label)}</a></li>`).join('\n          ')}
+        </ul>
+      </nav>` : '');
   return `<footer class="ggds-footer">
   <div class="ggds-container ggds-footer__main">
     <div>

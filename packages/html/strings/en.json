@@ -38,6 +38,7 @@
 
   "footer.enquiries": "General enquiries: {phone}",
   "footer.contactMore": "All contact details and offices",
+  "footer.followUs": "Follow us",
 
   "tabBar.label": "Quick links",
 
@@ -50,6 +51,7 @@
   "notice.success": "Success:",
   "notice.warning": "Warning:",
   "notice.danger": "Important:",
+  "notice.emergency": "Emergency",
 
   "summaryList.notGiven": "Not given",
   "summaryList.change": "Change",

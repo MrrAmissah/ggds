@@ -33,6 +33,10 @@ Options -Indexes
 ErrorDocument 404 /404.html
 DirectoryIndex index.html
 
+# Your institution's records and these settings are not web pages: refuse them if they were uploaded by mistake.
+RedirectMatch 404 ^/(governance|hosting)(/|$)
+RedirectMatch 404 ^/(README|HANDOVER)\.md$
+
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteCond %{HTTPS} !=on
@@ -105,6 +109,9 @@ ${headers.map(([k, v]) => `    add_header ${k} "${v}" always;`).join('\n')}
   }
 
   error_page 404 /404.html;
+  # Your institution's records and these settings are not web pages.
+  location ~ ^/(governance|hosting)(/|$) { return 404; }
+  location ~ ^/(README|HANDOVER)\.md$ { return 404; }
   location / { try_files $uri $uri.html $uri/ =404; }
 }
 `,
@@ -146,8 +153,30 @@ Then connect your address (${host}) in the project's domain settings.
 **Your address.** Ask whoever runs your domain (for .gov.gh, NITA) to point ${host} at your host, and to add the
 records in \`hosting/dns-records.txt\`.
 
+**Do not upload \`governance/\`.** It holds your institution's registers and forms: keep it with your records.
+
 **Check it.** When it is live: \`npx @ggds/check https://${host}\`. It checks every page, the server settings and the
-email records, and says how to fix anything that fails.
+email records, and says how to fix anything that fails. Run it every week (Volume III B3.11): \`--evidence\` writes the
+website review form.
+
+## Keep it safe and working
+
+What Volume III of the Government Digital Presence Governance Framework asks of whoever runs the website:
+
+- **The domain and certificate stay the institution's** (B1.2, B1.7). Register ${host.replace(/^www\./, '')} in the
+  institution's name, not a person's or a contractor's, and renew the HTTPS certificate before it runs out:
+  \`npx @ggds/check\` warns 30 days before.
+- **Administrators** (B2.1, F2). Each person has their own account, with two-step verification, and only the access
+  they need. Remove access within 24 hours of someone leaving. Record everyone in
+  \`governance/administrative-access-register.csv\` and review it every quarter.
+- **Backups** (B1.8). Back up the website and its settings on a schedule, keep copies away from the server, and test a
+  restore at least twice a year: \`governance/backup-restoration-test-record.md\`.
+- **Security testing** (B2.9). A vulnerability scan and penetration test at least once a year, and after any big change:
+  \`governance/security-testing-record.md\`.
+- **Before a big change goes live** (B2.8): \`governance/deployment-approval-record.md\`.
+- **Moving to new hosting** (B1.6): \`governance/migration-plan.md\`.
+- **If something goes wrong** (F4): contain it, keep the evidence, and report a compromise or data breach to the Cyber
+  Security Authority within 24 hours: \`governance/incident-escalation-form.md\`.
 `;
 
 /**
@@ -177,7 +206,11 @@ server or static hosting can serve it. It runs under a strict Content Security P
 5. ${site.forms ? `The forms send their answers to **${site.forms}**, with a hidden field \`form\` saying which form. That server must check every answer again, and reply with the next page.` : 'The forms do not send anything yet: they show the next page of the example. When the institution has a server to receive applications, complaints and messages, make the website again in the builder with its address ("For your developer: forms"), or change each form\'s \`action\`.'}
 6. ${site.live ? 'Search engines may find it.' : 'Search engines are asked not to list it yet (\`noindex\` in each page). When the example words are rewritten, make the website again in the builder with "Ready to go live", or remove that line from each page.'}
 7. Check it: \`npx @ggds/check https://${site.host}\`. It tests the page parts, accessibility, the security headers, the email
-   records and speed.
+   records and speed, each against its clause in Volume III. Run it every week.
+8. Do not upload \`governance/\`: it holds the institution's registers and forms (the Apache and nginx settings refuse
+   it if it is uploaded by mistake). Give it to the institution's implementation coordinator.
+9. Keep it safe: two-step verification for every administrator, backups with a restore test twice a year, a security
+   test every year, and the certificate renewed before it runs out. The README's "Keep it safe and working" says how.
 
 ## Changing it later
 
