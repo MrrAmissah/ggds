@@ -8,11 +8,13 @@ This folder holds an early visual study for the GGDS documentation homepage. It 
 - `homepage-concept.png`: a visual reference for the same direction.
 - `woven-panel.png`: a tactile woven panel for review, 1100 × 550 pixels.
 - `woven-divider.png`: a narrow woven divider for review, 1600 × 533 pixels.
-- `proposal-issue.md`: draft text for the issue GGDS asks contributors to open before a larger visual change.
+- `proposal-issue.md`: the proposal text linked from issue #3.
 
 ## Design intent
 
 The GGDS homepage already explains the system through its “Woven for everyone” story. The proposed use is a small, contained textile detail within that story, with white space and readable content kept dominant. It is not a header background or page wallpaper.
+
+All words in the prototype are placeholder copy to demonstrate hierarchy and layout. They are not proposed GGDS wording; any production copy should follow GGDS's plain-English guidance and be reviewed by maintainers.
 
 The artwork is AI-generated and exploratory. It does not reproduce a named Kente or Fugu pattern, and it has not been reviewed by Ghanaian weavers or designers. The repository describes its current weave as a placeholder for artwork from Ghanaian weavers and designers; these files should remain studies until maintainers and Ghanaian design contributors review the direction.
 
