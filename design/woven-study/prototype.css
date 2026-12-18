@@ -4,16 +4,12 @@
   --ggds-font-family-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Ubuntu, Cantarell, "Helvetica Neue", Arial, sans-serif;
   --ggds-font-size-sm: .9375rem;
   --ggds-font-size-base: 1.0625rem;
-  --ggds-font-size-lg: 1.25rem;
-  --ggds-font-size-2xl: clamp(1.75rem, 1.4rem + 1.4vw, 2.25rem);
   --ggds-font-size-3xl: clamp(2rem, 1.5rem + 2.2vw, 3rem);
-  --ggds-font-weight-regular: 400;
   --ggds-font-weight-bold: 700;
   --ggds-line-height-tight: 1.2;
   --ggds-line-height-body: 1.6;
   --ink: #14213d;
   --muted: #4a5568;
-  --blue: #005f8f;
   --paper: #ffffff;
   --line: #d5dbe5;
   --focus: #ffbf47;
@@ -56,19 +52,11 @@ a:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
   padding: clamp(3rem, 8vw, 6rem) clamp(1rem, 4vw, 2rem);
 }
 .hero-copy { max-width: 34rem; }
-.eyebrow { margin: 0 0 1rem; color: var(--blue); font-size: var(--ggds-font-size-sm); font-weight: var(--ggds-font-weight-bold); }
-h1, h2, h3 { margin: 0 0 1rem; font-weight: var(--ggds-font-weight-bold); line-height: var(--ggds-line-height-tight); text-wrap: balance; }
-h1 { max-width: 22ch; font-size: var(--ggds-font-size-3xl); }
-.lead { max-width: 36rem; margin: 0 0 1.5rem; color: var(--muted); font-size: var(--ggds-font-size-lg); line-height: var(--ggds-line-height-body); }
-.button { display: inline-flex; align-items: center; min-height: 2.75rem; padding: .5rem 1rem; background: var(--blue); color: var(--paper); font-weight: var(--ggds-font-weight-bold); text-decoration: none; }
-.button:hover { background: #00496e; }
+h1 { max-width: 22ch; margin: 0; font-size: var(--ggds-font-size-3xl); font-weight: var(--ggds-font-weight-bold); line-height: var(--ggds-line-height-tight); text-wrap: balance; }
 .woven-figure { min-width: 0; margin: 0; padding: .5rem; border: 1px solid var(--line); background: var(--paper); }
 .woven-figure img { display: block; width: 100%; height: auto; }
 .woven-divider { height: 1.5rem; overflow: hidden; }
 .woven-divider img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
-.story { max-width: 76rem; margin-inline: auto; padding: 3rem clamp(1rem, 4vw, 2rem); }
-.story h2 { max-width: 24ch; font-size: var(--ggds-font-size-2xl); }
-.story p { max-width: 42rem; margin: 0; color: var(--muted); }
 .study-note { max-width: 76rem; margin-inline: auto; padding: .75rem clamp(1rem, 4vw, 2rem); border-top: 1px solid var(--line); color: var(--muted); font-size: var(--ggds-font-size-sm); }
 
 @media (max-width: 48rem) {

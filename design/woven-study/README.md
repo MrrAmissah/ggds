@@ -14,7 +14,7 @@ This folder holds an early visual study for the GGDS documentation homepage. It 
 
 The GGDS homepage already explains the system through its “Woven for everyone” story. The proposed use is a small, contained textile detail within that story, with white space and readable content kept dominant. It is not a header background or page wallpaper.
 
-The prototype reuses the headline, paragraph and link wording from the existing “Woven for everyone” section in `docs/woven.mjs`; it does not propose new product copy. Its standalone stylesheet mirrors the font family, sizes, weights and line heights defined in `packages/tokens/tokens.json`.
+The prototype keeps only the existing headline from the “Woven for everyone” section in `docs/woven.mjs`; it does not propose new product copy. Its standalone stylesheet mirrors the font family, sizes, weights and line heights defined in `packages/tokens/tokens.json`.
 
 The artwork is AI-generated and exploratory. It does not reproduce a named Kente or Fugu pattern, and it has not been reviewed by Ghanaian weavers or designers. The repository describes its current weave as a placeholder for artwork from Ghanaian weavers and designers; these files should remain studies until maintainers and Ghanaian design contributors review the direction.
 

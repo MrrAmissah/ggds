@@ -4,7 +4,7 @@ The GGDS homepage already explains the system through its “Woven for everyone�
 
 ## Design study
 
-This is an early visual concept, shared to ask for direction before a code change. The headline, description and link reuse wording from the existing “Woven for everyone” section in `docs/woven.mjs`; the concept proposes no new product copy. The AI-generated artwork is exploratory, not final cultural artwork, and does not claim to reproduce a named textile pattern.
+This is an early visual concept, shared to ask for direction before a code change. It keeps only the headline from the existing “Woven for everyone” section in `docs/woven.mjs` and proposes no new product copy. The AI-generated artwork is exploratory, not final cultural artwork, and does not claim to reproduce a named textile pattern.
 
 ![Homepage concept: white page with a contained woven panel and narrow divider](https://raw.githubusercontent.com/MrrAmissah/ggds/proposal-woven-texture-study/design/woven-study/homepage-concept.png)
 
