@@ -4,7 +4,7 @@ The GGDS homepage already explains the system through its “Woven for everyone�
 
 ## Design study
 
-This is an early AI-generated concept, shared to ask for direction before a code change. The wording in the mockup is AI-generated placeholder copy for showing layout and hierarchy; it is not proposed GGDS content. Any production wording should be written or approved by maintainers. The artwork is not final cultural artwork and does not claim to reproduce a named textile pattern.
+This is an early visual concept, shared to ask for direction before a code change. The headline, description and link reuse wording from the existing “Woven for everyone” section in `docs/woven.mjs`; the concept proposes no new product copy. The AI-generated artwork is exploratory, not final cultural artwork, and does not claim to reproduce a named textile pattern.
 
 ![Homepage concept: white page with a contained woven panel and narrow divider](https://raw.githubusercontent.com/MrrAmissah/ggds/proposal-woven-texture-study/design/woven-study/homepage-concept.png)
 
@@ -28,4 +28,4 @@ This is an early AI-generated concept, shared to ask for direction before a code
 
 ## Constraints and status
 
-The study uses blue, pale blue, ink and a muted natural-fibre tone. It contains no national flag, coat of arms, Adinkra symbol or other emblem. Its prototype wording is placeholder copy only. The study has not been tested with website users or Ghanaian designers/weavers, and its image size has not been optimized or measured. No production code change is proposed before maintainer feedback.
+The study uses blue, pale blue, ink and a muted natural-fibre tone. It follows the GGDS type tokens and contains no national flag, coat of arms, Adinkra symbol or other emblem. It has not been tested with website users or Ghanaian designers/weavers, and its image size has not been optimized or measured. No production code change is proposed before maintainer feedback.
